@@ -457,7 +457,27 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
     );
     const finalPool = pool.length > 0 ? pool : allQ.filter((q) => q.categoria === chosenCat);
     if (finalPool.length > 0) {
-      const chosenQ = finalPool[Math.floor(Math.random() * finalPool.length)];
+      const qById = new Map(allQ.map((q) => [q.id, q]));
+      let sinceLastImage = 0;
+      for (let i = curr.usedQuestionIds.length - 1; i >= 0; i--) {
+        const prevQ = qById.get(curr.usedQuestionIds[i]);
+        if (prevQ?.imagen) break;
+        sinceLastImage++;
+      }
+
+      const imagePool = finalPool.filter((q) => Boolean(q.imagen));
+      const textPool = finalPool.filter((q) => !q.imagen);
+
+      let chosenQ: TrivialQuestion;
+      if (imagePool.length > 0 && textPool.length > 0) {
+        const chances = [0.05, 0.15, 0.25, 0.4, 1.0];
+        const imgChance = chances[Math.min(sinceLastImage, chances.length - 1)];
+        const pickFrom = Math.random() < imgChance ? imagePool : textPool;
+        chosenQ = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+      } else {
+        chosenQ = finalPool[Math.floor(Math.random() * finalPool.length)];
+      }
+
       loadQuestion(chosenQ, true);
     } else if (allQ.length > 0) {
       const chosenQ = allQ[Math.floor(Math.random() * allQ.length)];
