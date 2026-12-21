@@ -185,14 +185,18 @@ export const YouTubeAmbientPlayer: React.FC<YouTubeAmbientPlayerProps> = ({
     }
   }, [volume]);
 
-  // Retry playback on first user click if browser blocked initial autoplay
+  // Retry playback once on first user click if browser blocked initial autoplay
   useEffect(() => {
+    let unlocked = false;
     const onFirstClick = () => {
+      if (unlocked) return;
       if (shouldPlayRef.current && playerRef.current && readyRef.current) {
         try {
           if (playerRef.current.getPlayerState() !== 1) {
             playerRef.current.playVideo();
           }
+          unlocked = true;
+          window.removeEventListener('pointerdown', onFirstClick);
         } catch {
           // ignore
         }

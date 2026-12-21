@@ -19,7 +19,6 @@ import { FlagIcon } from './FlagIcon';
 import { YouTubeAmbientPlayer } from './YouTubeAmbientPlayer';
 
 const DEFAULT_YT_URL = 'https://www.youtube.com/watch?v=ajPqWxOIjaI&t=230s';
-const DEFAULT_YT_HALFTIME_URL = 'https://www.youtube.com/watch?v=oPV4hTdpuB4';
 
 interface AdminPanelProps {
   state: GameState;
@@ -61,7 +60,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
   const [musicOpen, setMusicOpen] = useState<boolean>(false);
   const [manualPickerOpen, setManualPickerOpen] = useState<boolean>(false);
   const [ytUrlDraft, setYtUrlDraft] = useState<string>(state.youtubeMusicUrl ?? DEFAULT_YT_URL);
-  const [ytHalftimeDraft, setYtHalftimeDraft] = useState<string>(state.youtubeHalftimeUrl ?? DEFAULT_YT_HALFTIME_URL);
   const [halftimeStingPlaying, setHalftimeStingPlaying] = useState<boolean>(false);
 
   const tensionTimerRef = useRef<number | null>(null);
@@ -244,8 +242,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
   useEffect(() => {
     if (!state.halftimeActive || !state.halftimeRunning) return;
     const interval = window.setInterval(() => {
+      let breakFinished = false;
       updateState((prev) => {
         if (!prev.halftimeActive || !prev.halftimeRunning) return prev;
+        if (prev.halftimeRemaining === 1) breakFinished = true;
         const nextRem = Math.max(0, prev.halftimeRemaining - 1);
         return {
           ...prev,
@@ -253,6 +253,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
           halftimeRunning: nextRem > 0,
         };
       });
+      if (breakFinished) {
+        triggerHalftimeSting();
+      }
     }, 1000);
     return () => clearInterval(interval);
   }, [state.halftimeActive, state.halftimeRunning]);
@@ -1007,7 +1010,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
   const activeQ = state.trivial.activeQuestion;
   const familyName = state.familyName?.trim() || 'Familia Blanco';
   const activeYtUrl = state.youtubeMusicUrl !== undefined ? state.youtubeMusicUrl : DEFAULT_YT_URL;
-  const activeYtHalftimeUrl = state.youtubeHalftimeUrl !== undefined ? state.youtubeHalftimeUrl : DEFAULT_YT_HALFTIME_URL;
   const activeYtVolume = state.youtubeMusicVolume ?? 35;
   const shouldPlayAmbient =
     (state.phase === 'lobby' || (state.halftimeActive && !halftimeStingPlaying) || state.phase === 'podium') &&
@@ -1312,7 +1314,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
 
           {musicOpen && (
             <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ fontSize: '0.82rem', color: '#9cb0a8' }}>Bienvenida y Podio (Navidad):</div>
+              <div style={{ fontSize: '0.82rem', color: '#9cb0a8' }}>Bienvenida, Descanso y Podio (Navidad):</div>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 <input
                   className="input-dark"
@@ -1335,22 +1337,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
                   }}
                 >
                   Quitar música
-                </button>
-              </div>
-              <div style={{ fontSize: '0.82rem', color: '#9cb0a8', marginTop: 4 }}>Descanso de 50 puntos:</div>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <input
-                  className="input-dark"
-                  style={{ flex: 1, minWidth: 240 }}
-                  placeholder="Enlace YouTube para descanso..."
-                  value={ytHalftimeDraft}
-                  onChange={(e) => setYtHalftimeDraft(e.target.value)}
-                />
-                <button
-                  className="btn btn-gold"
-                  onClick={() => updateState((p) => ({ ...p, youtubeHalftimeUrl: ytHalftimeDraft.trim() }))}
-                >
-                  Aplicar descanso
                 </button>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: '0.88rem', color: '#9cb0a8' }}>
