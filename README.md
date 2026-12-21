@@ -1,9 +1,11 @@
 # Concurso de Navidad Familiar — Trivial Trilingüe & Pasapalabra Final
 
-Aplicación web local (**localhost**) pensada para jugar en familia conectando el portátil a una televisión por **HDMI** (pantalla extendida):
+Aplicación web local (**localhost**) pensada para jugar en familia conectando el portátil a una televisión por **HDMI** (en modo *Extender pantalla*):
 
 - **Panel de Moderador (`/admin`)**: en la pantalla del portátil. Solo el moderador ve las preguntas, respuestas y controles.
-- **Visor de Concurso (`/tv`)**: en la pantalla de la televisión. Estética de plató navideño sin spoilers, marcadores en vivo, ruleta de categorías, reloj circular y Rosco de 5 vocales.
+- **Visor de Concurso (`/tv`)**: en la pantalla de la televisión. Estética de plató navideño sin spoilers, marcadores en vivo, moneda de sorteo 3D, ruleta de categorías, reloj circular y Rosco de 5 vocales.
+
+> Para explicar las normas a los jugadores antes de empezar, consulta la [Guía para Participantes](GUIA_PARTICIPANTES.md).
 
 ---
 
@@ -12,19 +14,25 @@ Aplicación web local (**localhost**) pensada para jugar en familia conectando e
 - **Personalizable para cualquier familia**:
   - Cambia el **nombre de la familia / concurso** directamente desde el panel de moderador.
   - Añade **N equipos** y **N participantes** de uno en uno.
-- **Fase 1 — Trivial con Ruleta (325 preguntas en PT · ES · EN)**:
-  - **5 categorías**: Cultura, Deportes, Geografía, Historia y Ciencias (50 preguntas de texto + 15 preguntas con imagen local por categoría, saliendo aleatoriamente con la ruleta).
+- **Fase 1 — Trivial con Ruleta (325 preguntas en PT · ES · EN · dificultad 6,5–7,5/10)**:
+  - **5 categorías**: Cultura, Deportes, Geografía, Historia y Ciencias (50 preguntas de texto + 15 preguntas con imagen local por categoría = 75 preguntas con foto).
+  - **Ruleta equilibrada**: selección aleatoria por categoría con garantía anti-sequía (~1 de cada 4 preguntas con foto de media y máximo 4 preguntas de texto seguidas).
   - **Banderas reales (Brasil, España, Reino Unido)** con los 3 idiomas en igualdad de tamaño y fuente.
-  - **Dinámica ágil**: 30s para pulsar → 30s para responder → **5s de tensión naranja** → Acierto **+10 pts** / Fallo **-5 pts** → **Rebote automático de 10s** (**+5 pts**).
-  - **Descanso automático a los 50 puntos**: pausa de 5 minutos con música configurable.
+  - **Moneda de sorteo 3D y Asignación alterna de turno**: al inicio del Trivial se lanza una moneda de dos caras en la TV para decidir qué equipo tiene la primera asignación. El turno asignado alterna en cada nueva pregunta y se destaca en la TV con una **línea dorada luminosa** bajo el marcador del equipo y la etiqueta `ASIGNACIÓN`.
+  - **Dinámica y tiempos**:
+    - **30s** de pulsador abierto (si nadie pulsa, la pregunta pasa automáticamente al equipo con asignación durante **30s**).
+    - **30s** para responder tras pulsar → **5s de tensión naranja** → Acierto **+10 pts** / Fallo o tiempo agotado **-5 pts**.
+    - **Rebote automático de 10s** para el otro equipo (**+5 pts** si acierta).
+  - **Descanso automático a los 50 puntos**: pausa de 5 minutos con sonido de inicio/fin y música navideña de fondo configurable.
   - **Meta de 100 puntos**: pantalla de Equipo Ganador del Trivial con confeti.
-- **Fase 2 — El Pasapalabra Final (5 vocales)**:
+- **Fase 2 — El Pasapalabra Final (15 preguntas · 5 vocales)**:
   - Portada previa sin spoilers, cuenta atrás **3, 2, 1** y reloj independiente de **60 segundos**.
-  - Cada jugador del equipo ganador elige su idioma (**PT / ES / EN**) para su rosco de 5 vocales (`A, E, I, O, U`).
+  - Cada integrante del equipo ganador elige su idioma (**PT / ES / EN**) para su rosco de 5 vocales (`A, E, I, O, U`), contabilizando tanto aciertos como **tiempo empleado (`s`)**.
 - **Podio Final**:
-  - Clasificación, resultados del Pasapalabra y estadísticas de la gala (aciertos, fallos, rebotes robados y mejor racha).
+  - Clasificación automática del Pasapalabra (`1º`, `2º`, `3º`) ordenada por **mayor número de aciertos (`/5`)** y, en caso de empate, por **menor tiempo empleado (`s`)**.
+  - Estadísticas completas de la gala por equipo (aciertos, fallos, rebotes robados y mejor racha).
 - **Audio y Música**:
-  - Efectos de sonido en `.mp3` locales (`data/sonidos/`) + música de fondo de YouTube con pausa y reanudación automática.
+  - Efectos de sonido en `.mp3` locales (`data/sonidos/`) + música de fondo y de descanso mediante enlaces de YouTube configurables por el moderador.
 - **Atajos de teclado para el moderador**:
   - `←` / `→`: seleccionar Equipo 1 / Equipo 2 (o corregir equipo).
   - `1`–`4` o `A`–`D`: confirmar opción elegida.
@@ -65,4 +73,4 @@ Abre en tu navegador:
 ## Personalizar preguntas y sonidos
 
 - **Preguntas**: desde el panel de moderador puedes descargar la plantilla Excel (`plantilla_preguntas.xlsx`) y cargar tu propio archivo `.xlsx` con hojas `Trivial` y `Pasapalabra`. Para preguntas con imagen local, coloca las fotos en `data/imagenes/` y pon el nombre del archivo en la columna `imagen`.
-- **Sonidos**: sustituye cualquier `.mp3` en `data/sonidos/` (`ruleta.mp3`, `categoria.mp3`, `pulsador.mp3`, `tension.mp3`, `acierto.mp3`, `fallo.mp3`, `rebote.mp3`, `tiempo_agotado.mp3`, `victoria.mp3`).
+- **Sonidos**: sustituye cualquier `.mp3` en `data/sonidos/` (`ruleta.mp3`, `categoria.mp3`, `pulsador.mp3`, `tension.mp3`, `acierto.mp3`, `fallo.mp3`, `rebote.mp3`, `tiempo_agotado.mp3`, `victoria.mp3`, `descanso.mp3`).
