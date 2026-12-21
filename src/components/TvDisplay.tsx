@@ -503,6 +503,7 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
             phase1Items: [
               '5 categorias sorteadas na roleta: Cultura, Esportes, Geografia, História e Ciências.',
               'Perguntas e opções aparecem juntas nos 3 idiomas (PT, ES e EN). ~1 em cada 4 traz uma foto.',
+              'Cada equipe usa um celular como botão via Wi-Fi (QR): o mais rápido vence e a TV mostra os tempos em segundos.',
               'Botão aberto (30s) → Resposta (30s) → Tensão laranja (5s) → Rebote automático (10s).',
               'Moeda na TV: só é lançada se ninguém apertar em 30s; o time sorteado responde obrigatoriamente em 30s.',
             ],
@@ -529,6 +530,7 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
             phase1Items: [
               '5 categorías en la ruleta: Cultura, Deportes, Geografía, Historia y Ciencias.',
               'Preguntas y opciones salen a la vez en 3 idiomas (PT, ES y EN). ~1 de cada 4 incluye foto.',
+              'Cada equipo usa su móvil como pulsador por Wi-Fi (QR): el más rápido gana y la TV muestra los tiempos en segundos.',
               'Pulsador abierto (30s) → Respuesta (30s) → Tensión naranja (5s) → Rebote automático (10s).',
               'Moneda en TV: solo se lanza si nadie pulsa en 30s; el equipo elegido responde obligatoriamente en 30s.',
             ],
@@ -555,6 +557,7 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
             phase1Items: [
               '5 wheel categories: Culture, Sports, Geography, History, and Science.',
               'Questions and options appear in all 3 languages (PT, ES, EN) at once. ~1 in 4 includes a photo.',
+              'Each team uses a phone as a Wi-Fi buzzer (QR): the fastest tap wins and the TV shows reaction times in seconds.',
               'Open buzzer (30s) → Answer (30s) → Orange tension (5s) → Automatic rebound (10s).',
               'Coin Flip: only triggered if neither team buzzes within 30s; the selected team must answer in 30s.',
             ],

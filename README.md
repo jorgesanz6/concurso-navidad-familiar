@@ -2,8 +2,9 @@
 
 Aplicación web local (**localhost**) pensada para jugar en familia conectando el portátil a una televisión por **HDMI** (en modo *Extender pantalla*):
 
-- **Panel de Moderador (`/admin`)**: en la pantalla del portátil. Solo el moderador ve las preguntas, respuestas y controles.
+- **Panel de Moderador (`/admin`)**: en la pantalla del portátil. Solo el moderador ve las preguntas, respuestas y controles (incluye botón de **Reglamento TV** con cambio de idioma en directo).
 - **Visor de Concurso (`/tv`)**: en la pantalla de la televisión. Estética de plató navideño sin spoilers, marcadores en vivo, moneda de sorteo 3D, ruleta de categorías, reloj circular y Rosco de 5 vocales.
+- **Pulsadores en Móvil (`/pulsador`)**: conecta dos móviles por Wi-Fi escaneando el **código QR** desde el panel de moderador (sin instalar apps), con medición exacta de tiempos de reacción en milisegundos y comparativa en la TV.
 
 > Para explicar las normas a los jugadores antes de empezar, consulta la [Guía para Participantes](GUIA_PARTICIPANTES.md).
 

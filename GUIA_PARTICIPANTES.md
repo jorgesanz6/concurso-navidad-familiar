@@ -24,9 +24,10 @@ El juego consta de **dos grandes fases**: primero competiremos por equipos en el
 - Todas las preguntas y opciones aparecen en la TV simultáneamente en **3 idiomas** (🇧🇷 Português, 🇪🇸 Castellano y 🇬🇧 English) con el mismo tamaño.
 - De media, **1 de cada 4 preguntas incluye una imagen** en pantalla (cuadros, banderas, estadios, lugares estilo *GeoGuessr*, monumentos, ciencia, etc.).
 
-### Pulsador, tiempos y tensión
-1. **Pulsador abierto (30 segundos)**:
-   - El primer equipo en apretar su pulsador físico se lleva el turno para responder.
+### Pulsador en el móvil, tiempos y tensión
+1. **Pulsador en el móvil (Wi-Fi)**:
+   - Cada equipo conecta un móvil mediante el código QR y selecciona su equipo.
+   - Al abrirse la pregunta (**30 segundos**), el primer equipo en pulsar en su móvil se lleva el turno; en la TV y en los móviles se muestran los **tiempos exactos de reacción** de cada equipo (y la diferencia en segundos).
 2. **Turno de respuesta (30 segundos)**:
    - El equipo dispone de **30 segundos** para debatir y decir en voz alta una opción (**A, B, C o D**).
 3. **Momento de tensión (5 segundos)**:
