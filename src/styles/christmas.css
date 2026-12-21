@@ -539,3 +539,90 @@ body {
     transform: translateY(108vh) translateX(40px) rotate(540deg);
   }
 }
+
+/* Turn assignment golden underline on team podium */
+.tv-podium.assigned-turn::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -3px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #ecd06f 20%, #fbbf24 50%, #ecd06f 80%, transparent);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.85);
+}
+
+/* 3D Two-Sided Coin Flip */
+.coin-stage {
+  perspective: 1100px;
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coin-3d {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  transform-style: preserve-3d;
+}
+
+.coin-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px;
+  text-align: center;
+  border: 6px solid #ecd06f;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(251, 191, 36, 0.25);
+}
+
+.coin-face-front {
+  background: radial-gradient(circle at 32% 28%, #be123c, #7f1d1d 72%, #450a0a);
+}
+
+.coin-face-back {
+  background: radial-gradient(circle at 32% 28%, #0284c7, #0c4a6e 72%, #082f49);
+  transform: rotateY(180deg);
+}
+
+.coin-spin-front {
+  animation: coinSpinFront 2.4s cubic-bezier(0.22, 0.78, 0.26, 1) forwards;
+}
+
+.coin-spin-back {
+  animation: coinSpinBack 2.4s cubic-bezier(0.22, 0.78, 0.26, 1) forwards;
+}
+
+@keyframes coinSpinFront {
+  0% {
+    transform: rotateY(0deg) scale(0.92);
+  }
+  45% {
+    transform: rotateY(900deg) scale(1.14);
+  }
+  100% {
+    transform: rotateY(1800deg) scale(1);
+  }
+}
+
+@keyframes coinSpinBack {
+  0% {
+    transform: rotateY(0deg) scale(0.92);
+  }
+  45% {
+    transform: rotateY(990deg) scale(1.14);
+  }
+  100% {
+    transform: rotateY(1980deg) scale(1);
+  }
+}

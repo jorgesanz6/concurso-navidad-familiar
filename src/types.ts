@@ -123,6 +123,11 @@ export interface GameState {
   youtubeMusicUrl?: string;
   youtubeHalftimeUrl?: string;
   youtubeMusicVolume?: number;
+  assignedTeamId?: string | null;
+  coinFlipActive?: boolean;
+  coinFlipFlipping?: boolean;
+  coinFlipWinnerTeamId?: string | null;
+  coinFlipTick?: number;
   trivial: TrivialState;
   pasapalabra: PasapalabraState;
 }

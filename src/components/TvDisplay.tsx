@@ -251,10 +251,12 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
     const hasActive = state.phase === 'trivial' && state.trivial.activeTeamId !== null;
     const isThisActive = state.phase === 'trivial' && state.trivial.activeTeamId === team.id;
     const isReboundStage = state.trivial.stage === 'rebound_answering';
+    const isAssigned = state.phase === 'trivial' && state.assignedTeamId === team.id;
 
     let cls = `tv-podium podium-${idx % 4}`;
     if (isThisActive) cls += isReboundStage ? ' active-rebound' : ' active-turn';
     else if (hasActive) cls += ' inactive-turn';
+    if (isAssigned) cls += ' assigned-turn';
 
     const infoBlock = (
       <div
@@ -285,6 +287,23 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
               }}
             >
               {isReboundStage ? 'Rebote · 10s' : 'En turno'}
+            </span>
+          )}
+          {isAssigned && !isThisActive && (
+            <span
+              style={{
+                fontSize: '0.68rem',
+                fontWeight: 800,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                padding: '3px 9px',
+                borderRadius: 999,
+                border: '1px solid rgba(236, 208, 111, 0.7)',
+                background: 'rgba(212, 175, 55, 0.16)',
+                color: '#ecd06f',
+              }}
+            >
+              Asignación
             </span>
           )}
         </div>
@@ -558,6 +577,51 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
                 )}
                 <div style={{ marginTop: 12, padding: '10px 26px', borderRadius: 999, border: '1px solid rgba(212, 175, 55, 0.45)', background: 'rgba(212, 175, 55, 0.12)', fontSize: '1.05rem', color: '#f8f5ee', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                   Clasificados para el Gran Pasapalabra Final
+                </div>
+              </div>
+            );
+          })() : state.coinFlipActive ? (() => {
+            const frontTeam = state.teams[0];
+            const backTeam = state.teams[1] || state.teams[0];
+            const winnerTeam = state.teams.find((tm) => tm.id === state.coinFlipWinnerTeamId) || frontTeam;
+            const landOnFront = state.coinFlipWinnerTeamId === frontTeam?.id;
+            return (
+              <div className="tv-question-stage" style={{ padding: '48px 40px', textAlign: 'center', alignItems: 'center', gap: 24 }}>
+                <div style={{ fontSize: '0.84rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#d4af37' }}>
+                  Sorteo de Turno Inicial
+                </div>
+                <div className="coin-stage">
+                  <div
+                    key={state.coinFlipTick || 0}
+                    className={`coin-3d ${landOnFront ? 'coin-spin-front' : 'coin-spin-back'}`}
+                  >
+                    <div className="coin-face coin-face-front">
+                      <span style={{ fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#fde68a', opacity: 0.85 }}>
+                        Cara
+                      </span>
+                      <span className="font-festive" style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f8f5ee', lineHeight: 1.15 }}>
+                        {frontTeam?.name || 'Equipo A'}
+                      </span>
+                    </div>
+                    <div className="coin-face coin-face-back">
+                      <span style={{ fontSize: '0.75rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#bae6fd', opacity: 0.85 }}>
+                        Cruz
+                      </span>
+                      <span className="font-festive" style={{ fontSize: '1.75rem', fontWeight: 800, color: '#f8f5ee', lineHeight: 1.15 }}>
+                        {backTeam?.name || 'Equipo B'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <h2 className="font-festive gold-title" style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)', margin: '0 0 8px' }}>
+                    {state.coinFlipFlipping
+                      ? 'Lanzando moneda de asignación...'
+                      : `Primera asignación: ${winnerTeam?.name || ''}`}
+                  </h2>
+                  <p style={{ margin: 0, color: '#9cb0a8', fontSize: '1.08rem' }}>
+                    Si ningún equipo pulsa en 30s, responde el equipo que tiene la asignación en ese turno.
+                  </p>
                 </div>
               </div>
             );
