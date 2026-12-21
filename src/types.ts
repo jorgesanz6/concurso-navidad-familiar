@@ -88,6 +88,7 @@ export interface PasapalabraPlayerState {
   setNumber: number;
   statuses: Record<string, VowelStatus>;
   score: number;
+  timeUsed?: number;
 }
 
 export interface PasapalabraState {

@@ -217,11 +217,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
         if (prev.phase !== 'pasapalabra' || !p.timerRunning) return prev;
         const nextRem = Math.max(0, p.timerRemaining - 1);
         if (nextRem === 0) playTimeout = true;
+        const players =
+          p.stage === 'playing'
+            ? p.players.map((pl, idx) =>
+                idx === p.activePlayerIndex
+                  ? { ...pl, timeUsed: (pl.timeUsed || 0) + 1 }
+                  : pl
+              )
+            : p.players;
         return {
           ...prev,
           timeUpTick: nextRem === 0 ? (prev.timeUpTick || 0) + 1 : prev.timeUpTick,
           pasapalabra: {
             ...p,
+            players,
             timerRemaining: nextRem,
             timerRunning: nextRem > 0,
             timerUpdatedAt: Date.now(),
@@ -831,6 +840,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
       setNumber: (idx % 3) + 1,
       statuses: Object.fromEntries(VOWELS.map((v) => [v, 'pending' as VowelStatus])),
       score: 0,
+      timeUsed: 0,
     }));
 
     updateState((prev) => ({
@@ -1998,7 +2008,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
                       onClick={() =>
                         updateState((p) => ({
                           ...p,
-                          pasapalabra: { ...p.pasapalabra, timerRemaining: 60, timerRunning: false },
+                          pasapalabra: {
+                            ...p.pasapalabra,
+                            players: p.pasapalabra.players.map((pl, idx) =>
+                              idx === p.pasapalabra.activePlayerIndex ? { ...pl, timeUsed: 0 } : pl
+                            ),
+                            timerRemaining: 60,
+                            timerRunning: false,
+                          },
                         }))
                       }
                     >
@@ -2052,8 +2069,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
                             ✅ ¡Rosco completado por {activePasaPlayer.name}!
                           </div>
                           <div style={{ fontSize: '0.92rem', color: '#e2e8f0', marginTop: 4 }}>
-                            Puntuación: <strong>{activePasaPlayer.score}/5</strong> · Tiempo sobrante:{' '}
-                            <strong>{state.pasapalabra.timerRemaining}s</strong>
+                            Puntuación: <strong>{activePasaPlayer.score}/5</strong> · Tiempo usado:{' '}
+                            <strong>{activePasaPlayer.timeUsed ?? (60 - state.pasapalabra.timerRemaining)}s</strong>
                           </div>
                         </div>
                         {nextPlayerIdx >= 0 ? (

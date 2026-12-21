@@ -808,7 +808,7 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
                         }}
                       >
                         <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#6ee7b7' }}>
-                          Rosco completado · {player.name}: {player.score} / 5
+                          Rosco completado · {player.name}: {player.score} / 5 · {player.timeUsed ?? 0}s
                         </div>
                       </div>
                     );
@@ -890,30 +890,39 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
                   </div>
                 )}
 
-                {state.pasapalabra.players.length > 0 && (
-                  <div style={{ borderTop: '1px solid rgba(212, 175, 55, 0.25)', paddingTop: 20, width: '100%' }}>
-                    <h3 style={{ margin: '0 0 14px', color: '#d4af37', fontSize: '0.95rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
-                      Resultados del Pasapalabra Final
-                    </h3>
-                    <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-                      {state.pasapalabra.players.map((pl, idx) => (
-                        <div
-                          key={idx}
-                          style={{
-                            padding: '10px 20px',
-                            borderRadius: 12,
-                            background: 'rgba(255,255,255,0.05)',
-                            border: '1px solid rgba(212, 175, 55, 0.25)',
-                            fontSize: '1.1rem',
-                            fontWeight: 600,
-                          }}
-                        >
-                          {pl.name}: <span style={{ color: '#6ee7b7', fontWeight: 800 }}>{pl.score}/5</span> ({pl.lang})
-                        </div>
-                      ))}
+                {state.pasapalabra.players.length > 0 && (() => {
+                  const rankedPlayers = [...state.pasapalabra.players].sort((a, b) => {
+                    if (b.score !== a.score) return b.score - a.score;
+                    return (a.timeUsed ?? 60) - (b.timeUsed ?? 60);
+                  });
+                  return (
+                    <div style={{ borderTop: '1px solid rgba(212, 175, 55, 0.25)', paddingTop: 20, width: '100%' }}>
+                      <h3 style={{ margin: '0 0 14px', color: '#d4af37', fontSize: '0.95rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+                        Clasificación del Pasapalabra Final
+                      </h3>
+                      <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
+                        {rankedPlayers.map((pl, idx) => (
+                          <div
+                            key={idx}
+                            style={{
+                              padding: '10px 20px',
+                              borderRadius: 12,
+                              background: idx === 0 ? 'rgba(212, 175, 55, 0.16)' : 'rgba(255,255,255,0.05)',
+                              border: idx === 0 ? '1.5px solid #d4af37' : '1px solid rgba(212, 175, 55, 0.25)',
+                              fontSize: '1.1rem',
+                              fontWeight: 600,
+                            }}
+                          >
+                            <span style={{ color: '#ecd06f', fontWeight: 800, marginRight: 8 }}>{idx + 1}º</span>
+                            {pl.name}: <span style={{ color: '#6ee7b7', fontWeight: 800 }}>{pl.score}/5</span>{' '}
+                            <span className="tabular-nums" style={{ color: '#ecd06f', fontWeight: 700 }}>· {pl.timeUsed ?? 0}s</span>{' '}
+                            <span style={{ color: '#9cb0a8', fontSize: '0.95rem' }}>({pl.lang})</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
 
                 <div style={{ borderTop: '1px solid rgba(212, 175, 55, 0.25)', paddingTop: 20, width: '100%' }}>
                   <h3 style={{ margin: '0 0 14px', color: '#d4af37', fontSize: '0.95rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
