@@ -476,7 +476,160 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
             </p>
           </div>
         </main>
-      ) : state.halftimeActive ? (
+      ) : state.rulesOpen ? (() => {
+        const rulesLang: Lang = state.rulesLang || 'PT';
+        const copy = {
+          PT: {
+            kicker: 'Regras Oficiais · Dinâmica do Jogo',
+            title: 'Regulamento do Concurso',
+            langLabel: 'Português',
+            points: [
+              { val: '+10 pts', title: 'Acerto direto', sub: 'Quem apertou ou moeda', color: '#34d399' },
+              { val: '−5 pts', title: 'Erro ou tempo', sub: 'Passa ao rebote', color: '#f87171' },
+              { val: '+5 / 0', title: 'Rebote (10s)', sub: '+5 se acertar · 0 se errar', color: '#fbbf24' },
+              { val: '50 pts', title: 'Intervalo', sub: 'Pausa de 5 minutos', color: '#ecd06f' },
+              { val: '100 pts', title: 'Vitória', sub: 'Classifica para a final', color: '#ecd06f' },
+            ],
+            phase1Title: 'Fase 1 · Trivial com Roleta',
+            phase1Items: [
+              '5 categorias sorteadas na roleta: Cultura, Esportes, Geografia, História e Ciências.',
+              'Perguntas e opções aparecem juntas nos 3 idiomas (PT, ES e EN). ~1 em cada 4 traz uma foto.',
+              'Botão aberto (30s) → Resposta (30s) → Tensão laranja (5s) → Rebote automático (10s).',
+              'Moeda na TV: só é lançada se ninguém apertar em 30s; o time sorteado responde obrigatoriamente em 30s.',
+            ],
+            phase2Title: 'Fase 2 · Pasapalabra Final & Pódio',
+            phase2Items: [
+              'Os integrantes do time campeão competem individualmente no Rosco de 5 vogais (A · E · I · O · U).',
+              'Cada jogador escolhe o idioma (PT, ES ou EN) e tem 60 segundos após a contagem 3, 2, 1.',
+              'Pode dizer "Pasapalabra" para pular e voltar depois se sobrar tempo.',
+              'Pódio Final: vence quem tiver mais acertos (/5). Em caso de empate, ganha quem usar menos segundos.',
+            ],
+          },
+          ES: {
+            kicker: 'Reglamento Oficial · Dinámica del Juego',
+            title: 'Normas del Concurso',
+            langLabel: 'Castellano',
+            points: [
+              { val: '+10 pts', title: 'Acierto directo', sub: 'Pulsador o moneda', color: '#34d399' },
+              { val: '−5 pts', title: 'Fallo o tiempo', sub: 'Pasa a rebote', color: '#f87171' },
+              { val: '+5 / 0', title: 'Rebote (10s)', sub: '+5 si acierta · 0 si falla', color: '#fbbf24' },
+              { val: '50 pts', title: 'Descanso', sub: 'Pausa de 5 minutos', color: '#ecd06f' },
+              { val: '100 pts', title: 'Victoria', sub: 'Pasa al Pasapalabra', color: '#ecd06f' },
+            ],
+            phase1Title: 'Fase 1 · Trivial con Ruleta',
+            phase1Items: [
+              '5 categorías en la ruleta: Cultura, Deportes, Geografía, Historia y Ciencias.',
+              'Preguntas y opciones salen a la vez en 3 idiomas (PT, ES y EN). ~1 de cada 4 incluye foto.',
+              'Pulsador abierto (30s) → Respuesta (30s) → Tensión naranja (5s) → Rebote automático (10s).',
+              'Moneda en TV: solo se lanza si nadie pulsa en 30s; el equipo elegido responde obligatoriamente en 30s.',
+            ],
+            phase2Title: 'Fase 2 · Pasapalabra Final y Podio',
+            phase2Items: [
+              'Los integrantes del equipo ganador compiten de forma individual en el Rosco de 5 vocales (A · E · I · O · U).',
+              'Cada jugador elige su idioma (PT, ES o EN) y tiene 60 segundos tras la cuenta atrás 3, 2, 1.',
+              'Puede decir "Pasapalabra" para saltar y volver después si le sobra tiempo.',
+              'Podio Final: gana quien logre más aciertos (/5). En caso de empate, gana quien tarde menos segundos.',
+            ],
+          },
+          EN: {
+            kicker: 'Official Rules · How to Play',
+            title: 'Quiz Show Rules',
+            langLabel: 'English',
+            points: [
+              { val: '+10 pts', title: 'Direct Hit', sub: 'Buzzer or coin flip', color: '#34d399' },
+              { val: '−5 pts', title: 'Miss / Timeout', sub: 'Triggers rebound', color: '#f87171' },
+              { val: '+5 / 0', title: 'Rebound (10s)', sub: '+5 if right · 0 if wrong', color: '#fbbf24' },
+              { val: '50 pts', title: 'Halftime', sub: '5-minute break', color: '#ecd06f' },
+              { val: '100 pts', title: 'Victory', sub: 'Advances to Finale', color: '#ecd06f' },
+            ],
+            phase1Title: 'Phase 1 · Wheel Trivial',
+            phase1Items: [
+              '5 wheel categories: Culture, Sports, Geography, History, and Science.',
+              'Questions and options appear in all 3 languages (PT, ES, EN) at once. ~1 in 4 includes a photo.',
+              'Open buzzer (30s) → Answer (30s) → Orange tension (5s) → Automatic rebound (10s).',
+              'Coin Flip: only triggered if neither team buzzes within 30s; the selected team must answer in 30s.',
+            ],
+            phase2Title: 'Phase 2 · Final Rosco & Podium',
+            phase2Items: [
+              'Members of the winning team compete individually in a 5-vowel Rosco (A · E · I · O · U).',
+              'Each player chooses their language (PT, ES, or EN) and gets 60 seconds after a 3-2-1 countdown.',
+              'Say "Pasapalabra" to skip a letter and return to it if time remains.',
+              'Final Podium: most correct answers (/5) wins. Tie-breaker goes to the fewest seconds used.',
+            ],
+          },
+        }[rulesLang];
+
+        return (
+          <main style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+            <div className="tv-question-stage" style={{ maxWidth: 1120, width: '100%', padding: '26px 34px', gap: 18 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+                <div>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#d4af37', marginBottom: 4 }}>
+                    {copy.kicker}
+                  </div>
+                  <h1 className="font-festive gold-title" style={{ fontSize: 'clamp(2rem, 3.6vw, 2.9rem)', margin: 0, lineHeight: 1.1 }}>
+                    {copy.title}
+                  </h1>
+                </div>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '8px 16px', borderRadius: 999, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(212, 175, 55, 0.45)', fontWeight: 700, fontSize: '1rem', color: '#f8f5ee' }}>
+                  <FlagIcon lang={rulesLang} size={24} />
+                  <span>{copy.langLabel}</span>
+                </div>
+              </div>
+
+              {/* Points Strip */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 12 }}>
+                {copy.points.map((pt, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      background: 'rgba(255,255,255,0.04)',
+                      border: '1px solid rgba(212, 175, 55, 0.25)',
+                      borderRadius: 12,
+                      padding: '12px 10px',
+                      textAlign: 'center',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 3,
+                    }}
+                  >
+                    <div className="tabular-nums" style={{ fontSize: 'clamp(1.25rem, 2vw, 1.65rem)', fontWeight: 800, color: pt.color }}>
+                      {pt.val}
+                    </div>
+                    <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#f8f5ee' }}>{pt.title}</div>
+                    <div style={{ fontSize: '0.78rem', color: '#9cb0a8' }}>{pt.sub}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Phase 1 & Phase 2 Columns */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 16 }}>
+                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 14, padding: '16px 20px' }}>
+                  <h3 style={{ margin: '0 0 10px', fontSize: '1.1rem', color: '#ecd06f', fontWeight: 800 }}>
+                    {copy.phase1Title}
+                  </h3>
+                  <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 8, color: '#e5ece8', fontSize: '0.98rem', lineHeight: 1.42 }}>
+                    {copy.phase1Items.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 14, padding: '16px 20px' }}>
+                  <h3 style={{ margin: '0 0 10px', fontSize: '1.1rem', color: '#ecd06f', fontWeight: 800 }}>
+                    {copy.phase2Title}
+                  </h3>
+                  <ul style={{ margin: 0, paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 8, color: '#e5ece8', fontSize: '0.98rem', lineHeight: 1.42 }}>
+                    {copy.phase2Items.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </main>
+        );
+      })() : state.halftimeActive ? (
         <main style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
           <div className="tv-question-stage" style={{ maxWidth: 920, width: '100%', padding: '44px 48px', textAlign: 'center', alignItems: 'center', gap: 18 }}>
             <div style={{ fontSize: '0.84rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#d4af37' }}>

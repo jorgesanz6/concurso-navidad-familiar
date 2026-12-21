@@ -1102,6 +1102,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
       halftimeRemaining: 300,
       halftimeRunning: false,
       testMode: false,
+      rulesOpen: false,
       assignedTeamId: null,
       coinFlipActive: false,
       coinFlipFlipping: false,
@@ -1164,6 +1165,39 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
         </h1>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          <button
+            className={`btn ${state.rulesOpen ? 'btn-gold' : 'btn-slate'}`}
+            style={{ padding: '7px 12px', fontSize: '0.85rem' }}
+            onClick={() => updateState((p) => ({ ...p, rulesOpen: !p.rulesOpen, testMode: false }))}
+            title="Muestra u oculta el reglamento del concurso en la TV"
+          >
+            {state.rulesOpen ? 'Cerrar Reglamento' : 'Reglamento TV'}
+          </button>
+
+          <button
+            className="btn btn-slate"
+            style={{
+              padding: '7px 12px',
+              fontSize: '0.85rem',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              borderColor: state.rulesOpen ? 'rgba(212, 175, 55, 0.55)' : undefined,
+            }}
+            onClick={() =>
+              updateState((p) => {
+                const order: Lang[] = ['PT', 'ES', 'EN'];
+                const cur = p.rulesLang || 'PT';
+                const next = order[(order.indexOf(cur) + 1) % order.length];
+                return { ...p, rulesLang: next };
+              })
+            }
+            title="Cambia el idioma del reglamento en la TV (PT / ES / EN)"
+          >
+            <FlagIcon lang={state.rulesLang || 'PT'} size={16} />
+            <span>Idioma: {state.rulesLang || 'PT'}</span>
+          </button>
+
           <button className="btn btn-crimson" style={{ padding: '7px 12px', fontSize: '0.85rem' }} onClick={() => window.open('/tv', '_blank')}>
             Abrir Visor TV
           </button>
@@ -1171,7 +1205,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
           <button
             className={`btn ${state.testMode ? 'btn-gold' : 'btn-slate'}`}
             style={{ padding: '7px 12px', fontSize: '0.85rem' }}
-            onClick={() => updateState((p) => ({ ...p, testMode: !p.testMode }))}
+            onClick={() => updateState((p) => ({ ...p, testMode: !p.testMode, rulesOpen: false }))}
           >
             {state.testMode ? 'Cerrar Prueba TV' : 'Prueba TV'}
           </button>

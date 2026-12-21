@@ -118,6 +118,8 @@ export interface GameState {
   halftimeRemaining: number;
   halftimeRunning: boolean;
   testMode: boolean;
+  rulesOpen?: boolean;
+  rulesLang?: Lang;
   audioTestTick: number;
   timeUpTick?: number;
   youtubeMusicUrl?: string;
