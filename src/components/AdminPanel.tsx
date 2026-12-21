@@ -466,40 +466,52 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
       clearTimeout(coinFlipCloseRef.current);
       coinFlipCloseRef.current = null;
     }
-    updateState((prev) => ({
-      ...prev,
-      phase: 'trivial',
-      wheelSpinning: false,
-      coinFlipActive: false,
-      coinFlipFlipping: false,
-      assignedTeamId: null,
-      usedQuestionIds: prev.usedQuestionIds.includes(q.id)
-        ? prev.usedQuestionIds
-        : [...prev.usedQuestionIds, q.id],
-      trivial: {
-        activeQuestion: q,
-        stage: autoOpenBuzzer ? 'buzzer_open' : 'idle',
-        activeTeamId: null,
-        attemptedTeamIds: [],
-        selectedOption: null,
-        tensionUntil: null,
-        timerTotal: 30,
-        timerRemaining: 30,
-        timerRunning: autoOpenBuzzer,
-        timerUpdatedAt: Date.now(),
-        lastPointsDelta: null,
-        lastMessage: autoOpenBuzzer ? '¡Pulsador abierto! (30s)' : 'Pregunta cargada',
-        buzzResults: [],
-      },
-    }));
+    updateState((prev) => {
+      const roundNum = prev.currentRound ?? 0;
+      const nextPlayedTrivial =
+        roundNum > 0
+          ? { ...(prev.playedTrivialByRound || {}), [q.id]: roundNum }
+          : prev.playedTrivialByRound || {};
+      return {
+        ...prev,
+        phase: 'trivial',
+        wheelSpinning: false,
+        coinFlipActive: false,
+        coinFlipFlipping: false,
+        assignedTeamId: null,
+        playedTrivialByRound: nextPlayedTrivial,
+        usedQuestionIds: prev.usedQuestionIds.includes(q.id)
+          ? prev.usedQuestionIds
+          : [...prev.usedQuestionIds, q.id],
+        trivial: {
+          activeQuestion: q,
+          stage: autoOpenBuzzer ? 'buzzer_open' : 'idle',
+          activeTeamId: null,
+          attemptedTeamIds: [],
+          selectedOption: null,
+          tensionUntil: null,
+          timerTotal: 30,
+          timerRemaining: 30,
+          timerRunning: autoOpenBuzzer,
+          timerUpdatedAt: Date.now(),
+          lastPointsDelta: null,
+          lastMessage: autoOpenBuzzer ? '¡Pulsador abierto! (30s)' : 'Pregunta cargada',
+          buzzResults: [],
+        },
+      };
+    });
   };
 
   const pickAndLaunchForCategory = (chosenCat: string) => {
     setCatFilter(chosenCat);
     const curr = stateRef.current;
     const allQ = bankRef.current.trivial;
+    const playedMap = curr.playedTrivialByRound || {};
     const pool = allQ.filter(
-      (q) => q.categoria === chosenCat && !curr.usedQuestionIds.includes(q.id)
+      (q) =>
+        q.categoria === chosenCat &&
+        !curr.usedQuestionIds.includes(q.id) &&
+        playedMap[q.id] === undefined
     );
     const finalPool = pool.length > 0 ? pool : allQ.filter((q) => q.categoria === chosenCat);
     if (finalPool.length > 0) {
@@ -965,6 +977,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
       new Set(bankRef.current.pasapalabra.map((q) => q.ronda_jugador))
     );
     const availableSets = allSets.length > 0 ? allSets : [1, 2, 3];
+    const playedSets = stateRef.current.playedPasaSetsByRound || {};
     const prevUsedSets = new Set(stateRef.current.pasapalabra.players.map((p) => p.setNumber));
     const shuffle = (arr: number[]) => {
       const copy = [...arr];
@@ -974,9 +987,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
       }
       return copy;
     };
-    const freshSets = shuffle(availableSets.filter((s) => !prevUsedSets.has(s)));
-    const fallbackSets = shuffle(availableSets.filter((s) => prevUsedSets.has(s)));
-    const orderedSets = [...freshSets, ...fallbackSets];
+    const unplayedFresh = shuffle(
+      availableSets.filter((s) => playedSets[s] === undefined && !prevUsedSets.has(s))
+    );
+    const unplayedPrev = shuffle(
+      availableSets.filter((s) => playedSets[s] === undefined && prevUsedSets.has(s))
+    );
+    const alreadyPlayed = shuffle(availableSets.filter((s) => playedSets[s] !== undefined));
+    const orderedSets = [...unplayedFresh, ...unplayedPrev, ...alreadyPlayed];
 
     const players: PasapalabraPlayerState[] = names.map((name, idx) => ({
       name,
@@ -1008,16 +1026,25 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
   const startPasapalabraWithCountdown = () => {
     clearPasaCountdown();
     soundEngine.playTick(true);
-    updateState((prev) => ({
-      ...prev,
-      pasapalabra: {
-        ...prev.pasapalabra,
-        stage: 'countdown',
-        countdownValue: 3,
-        timerRemaining: 60,
-        timerRunning: false,
-      },
-    }));
+    updateState((prev) => {
+      const roundNum = prev.currentRound ?? 0;
+      const activeP = prev.pasapalabra.players[prev.pasapalabra.activePlayerIndex];
+      const nextPlayedPasa =
+        roundNum > 0 && activeP
+          ? { ...(prev.playedPasaSetsByRound || {}), [activeP.setNumber]: roundNum }
+          : prev.playedPasaSetsByRound || {};
+      return {
+        ...prev,
+        playedPasaSetsByRound: nextPlayedPasa,
+        pasapalabra: {
+          ...prev.pasapalabra,
+          stage: 'countdown',
+          countdownValue: 3,
+          timerRemaining: 60,
+          timerRunning: false,
+        },
+      };
+    });
 
     const t1 = window.setTimeout(() => {
       soundEngine.playTick(true);
@@ -1118,13 +1145,72 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
   };
 
   const resetGame = () => {
-    if (!window.confirm('¿Reiniciar puntuaciones, preguntas usadas y Pasapalabra?')) return;
+    if (!window.confirm('¿Reiniciar marcadores y empezar una nueva ronda? (Las preguntas ya jugadas en rondas anteriores seguirán bloqueadas para no repetirse)')) return;
     soundEngine.stopHalftimeSting();
     setHalftimeStingPlaying(false);
     setTeamsOpen(true);
     updateState((prev) => ({
       ...prev,
       phase: 'lobby',
+      usedQuestionIds: [],
+      trivialWinnerTeamId: null,
+      halftimeReached: false,
+      halftimeActive: false,
+      halftimeRemaining: 300,
+      halftimeRunning: false,
+      testMode: false,
+      rulesOpen: false,
+      assignedTeamId: null,
+      coinFlipActive: false,
+      coinFlipFlipping: false,
+      coinFlipWinnerTeamId: null,
+      teams: prev.teams.map((t) => ({ ...t, score: 0, stats: emptyStats() })),
+      trivial: {
+        activeQuestion: null,
+        stage: 'idle',
+        activeTeamId: null,
+        attemptedTeamIds: [],
+        selectedOption: null,
+        tensionUntil: null,
+        timerTotal: 30,
+        timerRemaining: 30,
+        timerRunning: false,
+        timerUpdatedAt: Date.now(),
+        lastPointsDelta: null,
+        lastMessage: null,
+        buzzResults: [],
+      },
+      pasapalabra: {
+        stage: 'cover',
+        countdownValue: 3,
+        winningTeamId: null,
+        players: [],
+        activePlayerIndex: 0,
+        activeVowelIndex: 0,
+        timerRemaining: 60,
+        timerRunning: false,
+        timerUpdatedAt: Date.now(),
+      },
+    }));
+  };
+
+  const hardResetAll = () => {
+    if (
+      !window.confirm(
+        '⚠️ RESET TOTAL: Esto borrará el historial de TODAS las rondas jugadas y marcará todas las preguntas (Trivial y Pasapalabra) como nuevas. ¿Continuar?'
+      )
+    ) {
+      return;
+    }
+    soundEngine.stopHalftimeSting();
+    setHalftimeStingPlaying(false);
+    setTeamsOpen(true);
+    updateState((prev) => ({
+      ...prev,
+      phase: 'lobby',
+      currentRound: 0,
+      playedTrivialByRound: {},
+      playedPasaSetsByRound: {},
       usedQuestionIds: [],
       trivialWinnerTeamId: null,
       halftimeReached: false,
@@ -1253,8 +1339,29 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
             <option value="ALL">TV: 3 Idiomas</option>
           </select>
 
-          <button className="btn btn-slate" style={{ padding: '7px 12px', fontSize: '0.85rem' }} onClick={resetGame}>
-            Reiniciar
+          <select
+            className="input-dark"
+            style={{
+              padding: '6px 10px',
+              fontSize: '0.85rem',
+              borderColor: (state.currentRound ?? 0) > 0 ? 'rgba(212, 175, 55, 0.65)' : undefined,
+              color: (state.currentRound ?? 0) > 0 ? '#fde68a' : undefined,
+              fontWeight: 700,
+            }}
+            value={state.currentRound ?? 0}
+            onChange={(e) => updateState((p) => ({ ...p, currentRound: Number(e.target.value) }))}
+            title="En Modo Test no se marcan las preguntas como jugadas. En Ronda 1..10 quedan registradas para no repetirse en rondas siguientes."
+          >
+            <option value={0}>🧪 Modo Test (no guarda)</option>
+            {Array.from({ length: 10 }, (_, i) => i + 1).map((r) => (
+              <option key={r} value={r}>
+                Ronda {r}
+              </option>
+            ))}
+          </select>
+
+          <button className="btn btn-slate" style={{ padding: '7px 12px', fontSize: '0.85rem' }} onClick={resetGame} title="Reinicia marcadores para la siguiente ronda conservando el historial de preguntas ya salidas">
+            Reiniciar ronda
           </button>
         </div>
       </header>
@@ -2089,7 +2196,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
                   </div>
                   <div style={{ maxHeight: 280, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {filteredQuestions.slice(0, 60).map((q) => {
-                      const used = state.usedQuestionIds.includes(q.id);
+                      const playedRound = state.playedTrivialByRound?.[q.id];
+                      const used = state.usedQuestionIds.includes(q.id) || playedRound !== undefined;
                       return (
                         <div
                           key={q.id}
@@ -2108,6 +2216,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
                             <span className={`cat-${q.categoria}`} style={{ fontSize: '0.7rem', padding: '2px 6px', borderRadius: 4, marginRight: 6, fontWeight: 700 }}>
                               {q.categoria}
                             </span>
+                            {playedRound !== undefined && (
+                              <span style={{ fontSize: '0.7rem', padding: '2px 6px', borderRadius: 4, marginRight: 6, fontWeight: 700, background: 'rgba(148, 163, 184, 0.2)', color: '#cbd5e1' }}>
+                                Ronda {playedRound}
+                              </span>
+                            )}
                             {q.imagen && (
                               <span style={{ fontSize: '0.7rem', padding: '2px 6px', borderRadius: 4, marginRight: 6, fontWeight: 700, background: 'rgba(212, 175, 55, 0.22)', color: '#ecd06f', border: '1px solid rgba(212, 175, 55, 0.45)' }}>
                                 Imagen
@@ -2435,6 +2548,42 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
             </button>
           </section>
         )}
+
+        {/* Discreet Global History & Hard Reset Footer */}
+        <footer
+          style={{
+            marginTop: 28,
+            paddingTop: 14,
+            borderTop: '1px solid rgba(255,255,255,0.08)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 10,
+            opacity: 0.72,
+            fontSize: '0.78rem',
+            color: '#9cb0a8',
+          }}
+        >
+          <span>
+            Historial entre rondas: {Object.keys(state.playedTrivialByRound || {}).length}/{bankSummary.totalTrivial} Trivial ·{' '}
+            {Object.keys(state.playedPasaSetsByRound || {}).length} bloques Pasapalabra marcados como jugados
+          </span>
+          <button
+            type="button"
+            className="btn btn-slate"
+            style={{
+              padding: '4px 10px',
+              fontSize: '0.74rem',
+              opacity: 0.8,
+              borderColor: 'rgba(248, 113, 113, 0.35)',
+              color: '#fca5a5',
+            }}
+            onClick={hardResetAll}
+          >
+            Reset Total (borrar historial)
+          </button>
+        </footer>
       </main>
     </div>
   );

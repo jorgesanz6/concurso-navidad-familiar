@@ -108,19 +108,19 @@ allTrivial.forEach((q, idx) => {
 });
 
 for (const cat of CATEGORIES) {
-  if (byCategory[cat] !== 65) {
-    errors.push(`Category ${cat} has ${byCategory[cat]} questions, expected 65`);
+  if (byCategory[cat] !== 100) {
+    errors.push(`Category ${cat} has ${byCategory[cat]} questions, expected 100`);
   }
   if (byCategoryImages[cat] !== 15) {
     errors.push(`Category ${cat} has ${byCategoryImages[cat]} image questions, expected 15`);
   }
 }
 
-if (pasapalabraQuestions.length !== 65) {
-  errors.push(`Pasapalabra has ${pasapalabraQuestions.length} questions, expected 65`);
+if (pasapalabraQuestions.length !== 100) {
+  errors.push(`Pasapalabra has ${pasapalabraQuestions.length} questions, expected 100`);
 }
 
-const TOTAL_PASA_ROUNDS = 13;
+const TOTAL_PASA_ROUNDS = 20;
 const roundStats = Object.fromEntries(
   Array.from({ length: TOTAL_PASA_ROUNDS }, (_, i) => [i + 1, { vowels: new Set(), cats: new Set() }])
 );

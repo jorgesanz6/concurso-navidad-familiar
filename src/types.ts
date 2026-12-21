@@ -130,6 +130,9 @@ export interface GameState {
   testMode: boolean;
   rulesOpen?: boolean;
   rulesLang?: Lang;
+  currentRound?: number;
+  playedTrivialByRound?: Record<number, number>;
+  playedPasaSetsByRound?: Record<number, number>;
   audioTestTick: number;
   timeUpTick?: number;
   youtubeMusicUrl?: string;

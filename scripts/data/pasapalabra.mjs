@@ -738,5 +738,404 @@ export const pasapalabraQuestions = [
     respuesta_en: 'Ukiyo-e',
     pista_pt: 'Gênero tradicional de xilogravuras japonesas do período Edo que significa "imagens do mundo flutuante".',
     respuesta_pt: 'Ukiyo-e'
+  },
+
+  // RONDA JUGADOR 14
+  {
+    ronda_jugador: 14,
+    letra: 'A',
+    categoria: 'Cultura',
+    pista_es: 'Instrumento musical portátil de viento con fuelle y botones o teclas, muy popular en el folclore europeo y brasileño.',
+    respuesta_es: 'Acordeón',
+    pista_en: 'Portable bellows-driven free-reed wind instrument with buttons or keys, popular in European and Brazilian folk music.',
+    respuesta_en: 'Accordion',
+    pista_pt: 'Instrumento musical portátil de fole com botões ou teclas, muito popular no folclore europeu e brasileiro.',
+    respuesta_pt: 'Acordeão'
+  },
+  {
+    ronda_jugador: 14,
+    letra: 'E',
+    categoria: 'Deportes',
+    pista_es: 'Torneo de selecciones europeas de fútbol masculino organizado cada cuatro años por la UEFA, ganado por España en 2024.',
+    respuesta_es: 'Eurocopa',
+    pista_en: 'Quadrennial UEFA European Championship for men’s national football teams, won by Spain in 2024.',
+    respuesta_en: 'Euro',
+    pista_pt: 'Torneio quadrienal de seleções europeias de futebol masculino organizado pela UEFA, vencido pela Espanha em 2024.',
+    respuesta_pt: 'Eurocopa'
+  },
+  {
+    ronda_jugador: 14,
+    letra: 'I',
+    categoria: 'Geografía',
+    pista_es: 'País insular europeo conocido como la Isla Esmeralda cuya capital es Dublín.',
+    respuesta_es: 'Irlanda',
+    pista_en: 'European island nation known as the Emerald Isle whose capital is Dublin.',
+    respuesta_en: 'Ireland',
+    pista_pt: 'País insular europeu conhecido como a Ilha Esmeralda cuja capital é Dublin.',
+    respuesta_pt: 'Irlanda'
+  },
+  {
+    ronda_jugador: 14,
+    letra: 'O',
+    categoria: 'Historia',
+    pista_es: 'Santuario y fuente de profecías sagradas en la antigua Grecia, célebre especialmente el de Delfos.',
+    respuesta_es: 'Oráculo',
+    pista_en: 'Sacred shrine and source of prophetic counsel in ancient Greece, most famously at Delphi.',
+    respuesta_en: 'Oracle',
+    pista_pt: 'Santuário e fonte de profecias sagradas na Grécia Antiga, célebre especialmente o de Delfos.',
+    respuesta_pt: 'Oráculo'
+  },
+  {
+    ronda_jugador: 14,
+    letra: 'U',
+    categoria: 'Ciencias',
+    pista_es: 'Compuesto orgánico rico en nitrógeno presente en la orina, famoso por ser el primero sintetizado artificialmente en 1828.',
+    respuesta_es: 'Urea',
+    pista_en: 'Nitrogen-rich organic compound found in urine, famous as the first organic molecule synthesized artificially in 1828.',
+    respuesta_en: 'Urea',
+    pista_pt: 'Composto orgânico rico em nitrogênio presente na urina, famoso por ser o primeiro sintetizado artificialmente em 1828.',
+    respuesta_pt: 'Ureia'
+  },
+
+  // RONDA JUGADOR 15
+  {
+    ronda_jugador: 15,
+    letra: 'A',
+    categoria: 'Historia',
+    pista_es: 'Polis de la antigua Grecia considerada cuna de la democracia y de la filosofía clásica.',
+    respuesta_es: 'Atenas',
+    pista_en: 'Ancient Greek city-state considered the birthplace of democracy and classical philosophy.',
+    respuesta_en: 'Athens',
+    pista_pt: 'Pólis da Grécia Antiga considerada o berço da democracia e da filosofia clássica.',
+    respuesta_pt: 'Atenas'
+  },
+  {
+    ronda_jugador: 15,
+    letra: 'E',
+    categoria: 'Ciencias',
+    pista_es: 'Fenómeno astronómico en el que un astro oculta total o parcialmente la luz de otro, como el solar o el lunar.',
+    respuesta_es: 'Eclipse',
+    pista_en: 'Astronomical event in which one celestial body casts its shadow onto another, such as solar or lunar.',
+    respuesta_en: 'Eclipse',
+    pista_pt: 'Fenômeno astronômico em que um astro oculta total ou parcialmente a luz de outro, como o solar ou o lunar.',
+    respuesta_pt: 'Eclipse'
+  },
+  {
+    ronda_jugador: 15,
+    letra: 'I',
+    categoria: 'Cultura',
+    pista_es: 'Dibujo o imagen artística creada para acompañar, explicar o decorar un texto en libros o revistas.',
+    respuesta_es: 'Ilustración',
+    pista_en: 'Visual artwork or drawing created to accompany, clarify, or decorate a text in books or magazines.',
+    respuesta_en: 'Illustration',
+    pista_pt: 'Desenho ou imagem artística criada para acompanhar, explicar ou decorar um texto em livros ou revistas.',
+    respuesta_pt: 'Ilustração'
+  },
+  {
+    ronda_jugador: 15,
+    letra: 'O',
+    categoria: 'Deportes',
+    pista_es: 'Competición atlética combinada de ocho pruebas distintas.',
+    respuesta_es: 'Octatlón',
+    pista_en: 'Combined track and field athletics competition consisting of eight events.',
+    respuesta_en: 'Octathlon',
+    pista_pt: 'Competição combinada de atletismo composta por oito provas distintas.',
+    respuesta_pt: 'Octatlo'
+  },
+  {
+    ronda_jugador: 15,
+    letra: 'U',
+    categoria: 'Geografía',
+    pista_es: 'País de Europa Oriental bañada por el mar Negro cuya capital es Kiev.',
+    respuesta_es: 'Ucrania',
+    pista_en: 'Eastern European country bordering the Black Sea whose capital is Kyiv.',
+    respuesta_en: 'Ukraine',
+    pista_pt: 'País da Europa Oriental banhado pelo mar Negro cuja capital é Kiev.',
+    respuesta_pt: 'Ucrânia'
+  },
+
+  // RONDA JUGADOR 16
+  {
+    ronda_jugador: 16,
+    letra: 'A',
+    categoria: 'Ciencias',
+    pista_es: 'Unidad básica de la materia formada por un núcleo de protones y neutrones rodeado de electrones.',
+    respuesta_es: 'Átomo',
+    pista_en: 'Basic unit of matter consisting of a nucleus of protons and neutrons surrounded by electrons.',
+    respuesta_en: 'Atom',
+    pista_pt: 'Unidade básica da matéria formada por um núcleo de prótons e nêutrons cercado por elétrons.',
+    respuesta_pt: 'Átomo'
+  },
+  {
+    ronda_jugador: 16,
+    letra: 'E',
+    categoria: 'Cultura',
+    pista_es: 'Género literario en prosa en el que un autor expone y reflexiona libremente sobre un tema, popularizado por Montaigne.',
+    respuesta_es: 'Ensayo',
+    pista_en: 'Prose literary genre in which an author reflects on and argues about a subject, popularized by Montaigne.',
+    respuesta_en: 'Essay',
+    pista_pt: 'Gênero literário em prosa no qual um autor reflete e expõe ideias sobre um tema, popularizado por Montaigne.',
+    respuesta_pt: 'Ensaio'
+  },
+  {
+    ronda_jugador: 16,
+    letra: 'I',
+    categoria: 'Deportes',
+    pista_es: 'Ciudad estadounidense célebre por su óvalo automovilístico donde se corren las 500 Millas.',
+    respuesta_es: 'Indianápolis',
+    pista_en: 'U.S. city famous for its motor speedway hosting the 500-mile race.',
+    respuesta_en: 'Indianapolis',
+    pista_pt: 'Cidade norte-americana célebre por seu autódromo oval onde se disputam as 500 Milhas.',
+    respuesta_pt: 'Indianápolis'
+  },
+  {
+    ronda_jugador: 16,
+    letra: 'O',
+    categoria: 'Geografía',
+    pista_es: 'Provincia más poblada de Canadá y uno de los cinco Grandes Lagos de Norteamérica.',
+    respuesta_es: 'Ontario',
+    pista_en: 'Most populous province of Canada and one of North America’s five Great Lakes.',
+    respuesta_en: 'Ontario',
+    pista_pt: 'Província mais populosa do Canadá e um dos cinco Grandes Lagos da América do Norte.',
+    respuesta_pt: 'Ontário'
+  },
+  {
+    ronda_jugador: 16,
+    letra: 'U',
+    categoria: 'Historia',
+    pista_es: 'Proceso político por el cual varios Estados o reinos se integran en una sola nación, como la italiana o alemana en el siglo XIX.',
+    respuesta_es: 'Unificación',
+    pista_en: 'Political process uniting separate kingdoms or states into a single nation, as in 19th-century Italy or Germany.',
+    respuesta_en: 'Unification',
+    pista_pt: 'Processo político pelo qual vários Estados ou reinos se integram em uma só nação, como a italiana ou alemã no século XIX.',
+    respuesta_pt: 'Unificação'
+  },
+
+  // RONDA JUGADOR 17
+  {
+    ronda_jugador: 17,
+    letra: 'A',
+    categoria: 'Geografía',
+    pista_es: 'Río más caudaloso de la Tierra, que recorre América del Sur desde los Andes hasta desembocar en Brasil.',
+    respuesta_es: 'Amazonas',
+    pista_en: 'Earth’s largest river by water volume, flowing across South America from the Andes to the Atlantic in Brazil.',
+    respuesta_en: 'Amazon',
+    pista_pt: 'Rio mais caudaloso da Terra, que percorre a América do Sul desde os Andes até desaguar no Brasil.',
+    respuesta_pt: 'Amazonas'
+  },
+  {
+    ronda_jugador: 17,
+    letra: 'E',
+    categoria: 'Historia',
+    pista_es: 'Territorio histórico o Estado gobernado por un emir, como el de Córdoba en Al-Ándalus.',
+    respuesta_es: 'Emirato',
+    pista_en: 'Historical territory or state ruled by an emir, such as Córdoba in medieval Al-Andalus.',
+    respuesta_en: 'Emirate',
+    pista_pt: 'Território histórico ou Estado governado por um emir, como o de Córdoba em Al-Andalus.',
+    respuesta_pt: 'Emirado'
+  },
+  {
+    ronda_jugador: 17,
+    letra: 'I',
+    categoria: 'Ciencias',
+    pista_es: 'Propiedad física de los cuerpos de mantener su estado de reposo o movimiento uniforme mientras no actúe una fuerza neta.',
+    respuesta_es: 'Inercia',
+    pista_en: 'Physical tendency of objects to resist changes in their state of rest or uniform motion.',
+    respuesta_en: 'Inertia',
+    pista_pt: 'Propriedade física dos corpos de manter seu estado de repouso ou movimento uniforme enquanto não houver força resultante.',
+    respuesta_pt: 'Inércia'
+  },
+  {
+    ronda_jugador: 17,
+    letra: 'O',
+    categoria: 'Cultura',
+    pista_es: 'Gran composición musical dramática para orquesta, coro y solistas sin representación escénica, como "El Mesías" de Händel.',
+    respuesta_es: 'Oratorio',
+    pista_en: 'Large-scale musical composition for orchestra, choir, and soloists without stage acting, such as Handel’s Messiah.',
+    respuesta_en: 'Oratorio',
+    pista_pt: 'Grande composição musical dramática para orquestra, coro e solistas sem encenação, como "O Messias" de Händel.',
+    respuesta_pt: 'Oratório'
+  },
+  {
+    ronda_jugador: 17,
+    letra: 'U',
+    categoria: 'Deportes',
+    pista_es: 'Siglas de la mayor organización mundial de artes marciales mixtas (MMA).',
+    respuesta_es: 'UFC',
+    pista_en: 'Initialism of the world’s premier mixed martial arts (MMA) promotion.',
+    respuesta_en: 'UFC',
+    pista_pt: 'Sigla da maior organização mundial de artes marciais mistas (MMA).',
+    respuesta_pt: 'UFC'
+  },
+
+  // RONDA JUGADOR 18
+  {
+    ronda_jugador: 18,
+    letra: 'A',
+    categoria: 'Deportes',
+    pista_es: 'En fútbol o baloncesto, pase preciso a un compañero que permite anotar directamente un gol o canasta.',
+    respuesta_es: 'Asistencia',
+    pista_en: 'In football or basketball, a pass to a teammate that leads directly to a goal or basket.',
+    respuesta_en: 'Assist',
+    pista_pt: 'No futebol ou basquete, passe preciso para um companheiro que resulta diretamente em gol ou cesta.',
+    respuesta_pt: 'Assistência'
+  },
+  {
+    ronda_jugador: 18,
+    letra: 'E',
+    categoria: 'Geografía',
+    pista_es: 'País báltico situado al sur de Finlandia cuya capital es Tallin.',
+    respuesta_es: 'Estonia',
+    pista_en: 'Baltic country located across the gulf south of Finland whose capital is Tallinn.',
+    respuesta_en: 'Estonia',
+    pista_pt: 'País báltico localizado ao sul da Finlândia cuja capital é Tallinn.',
+    respuesta_pt: 'Estônia'
+  },
+  {
+    ronda_jugador: 18,
+    letra: 'I',
+    categoria: 'Historia',
+    pista_es: 'Pueblo y gran imperio precolombino de los Andes que construyó Machu Picchu y Cusco.',
+    respuesta_es: 'Incas',
+    pista_en: 'Pre-Columbian Andean civilization that built Machu Picchu and ruled from Cusco.',
+    respuesta_en: 'Incas',
+    pista_pt: 'Povo e grande império pré-colombiano dos Andes que construiu Machu Picchu e Cusco.',
+    respuesta_pt: 'Incas'
+  },
+  {
+    ronda_jugador: 18,
+    letra: 'O',
+    categoria: 'Ciencias',
+    pista_es: 'Elemento químico gaseoso indispensable para la respiración aeróbica, con símbolo O y número atómico 8.',
+    respuesta_es: 'Oxígeno',
+    pista_en: 'Gaseous chemical element essential for aerobic respiration, with symbol O and atomic number 8.',
+    respuesta_en: 'Oxygen',
+    pista_pt: 'Elemento químico gasoso indispensável para a respiração aeróbica, de símbolo O e número atômico 8.',
+    respuesta_pt: 'Oxigênio'
+  },
+  {
+    ronda_jugador: 18,
+    letra: 'U',
+    categoria: 'Cultura',
+    pista_es: 'Pequeño instrumento de cuerda pulsada de cuatro cuerdas popularizado en Hawái.',
+    respuesta_es: 'Ukulele',
+    pista_en: 'Small four-stringed plucked instrument popularized in Hawaii.',
+    respuesta_en: 'Ukulele',
+    pista_pt: 'Pequeno instrumento de quatro cordas dedilhadas popularizado no Havaí.',
+    respuesta_pt: 'Ukulele'
+  },
+
+  // RONDA JUGADOR 19
+  {
+    ronda_jugador: 19,
+    letra: 'A',
+    categoria: 'Historia',
+    pista_es: 'Ciudad egipcia fundada por Alejandro Magno, célebre en la Antigüedad por su Faro y su Gran Biblioteca.',
+    respuesta_es: 'Alejandría',
+    pista_en: 'Egyptian city founded by Alexander the Great, famous in antiquity for its Lighthouse and Great Library.',
+    respuesta_en: 'Alexandria',
+    pista_pt: 'Cidade egípcia fundada por Alexandre, o Grande, célebre na Antiguidade por seu Farol e Grande Biblioteca.',
+    respuesta_pt: 'Alexandria'
+  },
+  {
+    ronda_jugador: 19,
+    letra: 'E',
+    categoria: 'Ciencias',
+    pista_es: 'Capacidad de un sistema físico para realizar trabajo o transferir calor, medida en julios en el Sistema Internacional.',
+    respuesta_es: 'Energía',
+    pista_en: 'Capacity of a physical system to perform work, measured in joules in the SI system.',
+    respuesta_en: 'Energy',
+    pista_pt: 'Capacidade de um sistema físico realizar trabalho, medida em joules no Sistema Internacional.',
+    respuesta_pt: 'Energia'
+  },
+  {
+    ronda_jugador: 19,
+    letra: 'I',
+    categoria: 'Deportes',
+    pista_es: 'Exigente prueba de triatlón de larga distancia que combina 3,8 km de natación, 180 km de ciclismo y una maratón.',
+    respuesta_es: 'Ironman',
+    pista_en: 'Grueling long-distance triathlon combining a 3.8 km swim, 180 km bike ride, and a marathon.',
+    respuesta_en: 'Ironman',
+    pista_pt: 'Exigente prova de triatlo de longa distância que combina 3,8 km de natação, 180 km de ciclismo e uma maratona.',
+    respuesta_pt: 'Ironman'
+  },
+  {
+    ronda_jugador: 19,
+    letra: 'O',
+    categoria: 'Geografía',
+    pista_es: 'Importante ciudad portuaria del noroeste de Argelia bañada por el mar Mediterráneo.',
+    respuesta_es: 'Orán',
+    pista_en: 'Major coastal port city in northwestern Algeria on the Mediterranean Sea.',
+    respuesta_en: 'Oran',
+    pista_pt: 'Importante cidade portuária do noroeste da Argélia banhada pelo mar Mediterrâneo.',
+    respuesta_pt: 'Orã'
+  },
+  {
+    ronda_jugador: 19,
+    letra: 'U',
+    categoria: 'Cultura',
+    pista_es: 'Apellido del célebre escritor y filósofo español de la Generación del 98, autor de "Niebla".',
+    respuesta_es: 'Unamuno',
+    pista_en: 'Surname of the renowned Spanish philosopher and Generation of ’98 writer who authored "Mist" ("Niebla").',
+    respuesta_en: 'Unamuno',
+    pista_pt: 'Sobrenome do célebre escritor e filósofo espanhol da Geração de 98, autor de "Névoa".',
+    respuesta_pt: 'Unamuno'
+  },
+
+  // RONDA JUGADOR 20
+  {
+    ronda_jugador: 20,
+    letra: 'A',
+    categoria: 'Ciencias',
+    pista_es: 'Metal ligero de símbolo Al, el más abundante en la corteza terrestre.',
+    respuesta_es: 'Aluminio',
+    pista_en: 'Lightweight silvery metal with symbol Al, the most abundant metal in Earth’s crust.',
+    respuesta_en: 'Aluminum',
+    pista_pt: 'Metal leve de símbolo Al, o metal mais abundante na crosta terrestre.',
+    respuesta_pt: 'Alumínio'
+  },
+  {
+    ronda_jugador: 20,
+    letra: 'E',
+    categoria: 'Cultura',
+    pista_es: 'Inscripción breve grabada sobre una lápida o monumento funerario en memoria de un difunto.',
+    respuesta_es: 'Epitafio',
+    pista_en: 'Short phrase or inscription written on a tombstone in memory of a deceased person.',
+    respuesta_en: 'Epitaph',
+    pista_pt: 'Inscrição breve gravada em uma lápide ou monumento funerário em memória de alguém.',
+    respuesta_pt: 'Epitáfio'
+  },
+  {
+    ronda_jugador: 20,
+    letra: 'I',
+    categoria: 'Geografía',
+    pista_es: 'País asiático más poblado del mundo, cuya capital es Nueva Delhi.',
+    respuesta_es: 'India',
+    pista_en: 'World’s most populous country, located in South Asia with New Delhi as its capital.',
+    respuesta_en: 'India',
+    pista_pt: 'País asiático mais populoso do mundo, cuja capital é Nova Délhi.',
+    respuesta_pt: 'Índia'
+  },
+  {
+    ronda_jugador: 20,
+    letra: 'O',
+    categoria: 'Historia',
+    pista_es: 'Santuario de la antigua Grecia en el Peloponeso donde se celebraban los Juegos Olímpicos originales.',
+    respuesta_es: 'Olimpia',
+    pista_en: 'Ancient Greek sanctuary in the Peloponnese where the original Olympic Games were held.',
+    respuesta_en: 'Olympia',
+    pista_pt: 'Santuário da Grécia Antiga no Peloponeso onde eram realizados os Jogos Olímpicos originais.',
+    respuesta_pt: 'Olímpia'
+  },
+  {
+    ronda_jugador: 20,
+    letra: 'U',
+    categoria: 'Deportes',
+    pista_es: 'Deporte de equipo sin contacto jugado con un disco volador (frisbee) en un campo con zonas de anotación.',
+    respuesta_es: 'Ultimate',
+    pista_en: 'Non-contact team sport played with a flying disc (frisbee) on a field with end zones.',
+    respuesta_en: 'Ultimate',
+    pista_pt: 'Esporte coletivo sem contato disputado com um disco voador (frisbee) em campo com áreas de pontuação.',
+    respuesta_pt: 'Ultimate'
   }
 ];
