@@ -6,6 +6,7 @@ class SoundEngine {
   private tensionTimeout: number | null = null;
   private tensionAudio: HTMLAudioElement | null = null;
   private ambientAudio: HTMLAudioElement | null = null;
+  private halftimeAudio: HTMLAudioElement | null = null;
   private customFiles: Record<string, string> = {};
 
   constructor() {
@@ -343,6 +344,35 @@ class SoundEngine {
         // ignore
       }
       this.ambientAudio = null;
+    }
+  }
+
+  playHalftimeSting(onEnded?: () => void) {
+    this.stopHalftimeSting();
+    const audio = this.playCustomFile('descanso', { volume: 0.9 });
+    if (audio) {
+      this.halftimeAudio = audio;
+      const done = () => {
+        this.halftimeAudio = null;
+        onEnded?.();
+      };
+      audio.onended = done;
+      audio.onerror = done;
+    } else {
+      this.playCategoryReveal();
+      if (onEnded) window.setTimeout(onEnded, 800);
+    }
+  }
+
+  stopHalftimeSting() {
+    if (this.halftimeAudio) {
+      try {
+        this.halftimeAudio.pause();
+        this.halftimeAudio.currentTime = 0;
+      } catch {
+        // ignore
+      }
+      this.halftimeAudio = null;
     }
   }
 }

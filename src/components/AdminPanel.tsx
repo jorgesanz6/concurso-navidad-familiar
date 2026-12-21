@@ -62,6 +62,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
   const [manualPickerOpen, setManualPickerOpen] = useState<boolean>(false);
   const [ytUrlDraft, setYtUrlDraft] = useState<string>(state.youtubeMusicUrl ?? DEFAULT_YT_URL);
   const [ytHalftimeDraft, setYtHalftimeDraft] = useState<string>(state.youtubeHalftimeUrl ?? DEFAULT_YT_HALFTIME_URL);
+  const [halftimeStingPlaying, setHalftimeStingPlaying] = useState<boolean>(false);
 
   const tensionTimerRef = useRef<number | null>(null);
   const wheelTimerRef = useRef<number | null>(null);
@@ -256,6 +257,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
     return () => clearInterval(interval);
   }, [state.halftimeActive, state.halftimeRunning]);
 
+  // Stop halftime sting if halftime ends
+  useEffect(() => {
+    if (!state.halftimeActive) {
+      soundEngine.stopHalftimeSting();
+      setHalftimeStingPlaying(false);
+    }
+  }, [state.halftimeActive]);
+
+  const triggerHalftimeSting = () => {
+    setHalftimeStingPlaying(true);
+    soundEngine.playHalftimeSting(() => {
+      setHalftimeStingPlaying(false);
+    });
+  };
+
   // Clear tension, wheel, and pasapalabra timeouts on unmount
   useEffect(() => {
     return () => {
@@ -390,7 +406,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
       };
     });
     if (reachedWinner) soundEngine.playVictory();
-    else if (reachedHalftime) soundEngine.playCategoryReveal();
+    else if (reachedHalftime) triggerHalftimeSting();
   };
 
   // Trivial flow
@@ -585,7 +601,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
       if (willWin) {
         soundEngine.playVictory();
       } else if (willHalftime) {
-        soundEngine.playCategoryReveal();
+        triggerHalftimeSting();
       } else {
         soundEngine.playCorrect();
       }
@@ -946,6 +962,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
 
   const resetGame = () => {
     if (!window.confirm('¿Reiniciar puntuaciones, preguntas usadas y Pasapalabra?')) return;
+    soundEngine.stopHalftimeSting();
+    setHalftimeStingPlaying(false);
     setTeamsOpen(true);
     updateState((prev) => ({
       ...prev,
@@ -992,13 +1010,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
   const activeYtHalftimeUrl = state.youtubeHalftimeUrl !== undefined ? state.youtubeHalftimeUrl : DEFAULT_YT_HALFTIME_URL;
   const activeYtVolume = state.youtubeMusicVolume ?? 35;
   const shouldPlayAmbient =
-    (state.phase === 'lobby' || state.halftimeActive || state.phase === 'podium') &&
+    (state.phase === 'lobby' || (state.halftimeActive && !halftimeStingPlaying) || state.phase === 'podium') &&
     !state.testMode;
-  const currentAmbientUrl = state.halftimeActive ? activeYtHalftimeUrl : activeYtUrl;
 
   return (
     <div style={{ padding: '20px 20px 60px', maxWidth: 980, margin: '0 auto', position: 'relative', zIndex: 10 }}>
-      <YouTubeAmbientPlayer url={currentAmbientUrl} shouldPlay={shouldPlayAmbient} volume={activeYtVolume} />
+      <YouTubeAmbientPlayer url={activeYtUrl} shouldPlay={shouldPlayAmbient} volume={activeYtVolume} />
       {/* TOP BAR */}
       <header
         className="festive-card"

@@ -213,6 +213,7 @@ const SOUND_KEYS = [
   'rebote',
   'tiempo_agotado',
   'victoria',
+  'descanso',
 ];
 
 app.get('/api/sounds-manifest', (_req, res) => {

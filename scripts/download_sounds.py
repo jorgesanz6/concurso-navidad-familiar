@@ -17,6 +17,7 @@ SOUNDS = [
     ('rebote', 'https://www.youtube.com/watch?v=xcY6fZOXkK8', 2.5),
     ('tiempo_agotado', 'https://www.youtube.com/watch?v=PEqSvldPSbI', 2.5),
     ('victoria', 'https://www.youtube.com/watch?v=zFp_lMHfba8', 6.5),
+    ('descanso', 'https://www.youtube.com/watch?v=oPV4hTdpuB4', 15.0),
 ]
 
 def main():
