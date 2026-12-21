@@ -56,6 +56,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
 
   // Collapsible sections
   const [teamsOpen, setTeamsOpen] = useState<boolean>(state.phase === 'lobby');
+  const [mobileBuzzOpen, setMobileBuzzOpen] = useState<boolean>(false);
+  const [networkInfo, setNetworkInfo] = useState<{ buzzerUrl: string; qrSvg: string } | null>(null);
+  const [copiedBuzzerUrl, setCopiedBuzzerUrl] = useState<boolean>(false);
   const [excelOpen, setExcelOpen] = useState<boolean>(false);
   const [musicOpen, setMusicOpen] = useState<boolean>(false);
   const [manualPickerOpen, setManualPickerOpen] = useState<boolean>(false);
@@ -96,6 +99,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
   useEffect(() => {
     fetchBank();
   }, [bankSummary.totalTrivial, bankSummary.totalPasapalabra]);
+
+  useEffect(() => {
+    fetch('/api/network-info')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.buzzerUrl) setNetworkInfo({ buzzerUrl: d.buzzerUrl, qrSvg: d.qrSvg || '' });
+      })
+      .catch(() => {});
+  }, []);
 
   const updateState = (updater: (prev: GameState) => GameState) => {
     const next = updater(stateRef.current);
@@ -477,6 +489,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
         timerUpdatedAt: Date.now(),
         lastPointsDelta: null,
         lastMessage: autoOpenBuzzer ? '¡Pulsador abierto! (30s)' : 'Pregunta cargada',
+        buzzResults: [],
       },
     }));
   };
@@ -1121,6 +1134,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
         timerUpdatedAt: Date.now(),
         lastPointsDelta: null,
         lastMessage: null,
+        buzzResults: [],
       },
       pasapalabra: {
         stage: 'cover',
@@ -1392,6 +1406,80 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
                 <button className="btn btn-gold" onClick={addTeam}>
                   + Añadir Equipo
                 </button>
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* Mobile Buzzers Drawer */}
+        <section className="festive-card" style={{ padding: '10px 16px' }}>
+          <button
+            onClick={() => setMobileBuzzOpen((o) => !o)}
+            style={{
+              width: '100%',
+              background: 'none',
+              border: 'none',
+              color: '#fbbf24',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              cursor: 'pointer',
+              padding: '4px 0',
+              fontSize: '0.95rem',
+              fontWeight: 700,
+            }}
+          >
+            <span>
+              📱 Pulsadores en Móvil (Wi-Fi){' '}
+              {networkInfo && (
+                <span style={{ color: '#9cb0a8', fontWeight: 500, fontSize: '0.84rem', marginLeft: 8 }}>
+                  ({networkInfo.buzzerUrl})
+                </span>
+              )}
+            </span>
+            <span>{mobileBuzzOpen ? '▲ Ocultar' : '▼ Conectar móviles'}</span>
+          </button>
+
+          {mobileBuzzOpen && (
+            <div style={{ marginTop: 12, display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
+              {networkInfo?.qrSvg && (
+                <div
+                  style={{
+                    background: '#ffffff',
+                    padding: 8,
+                    borderRadius: 10,
+                    lineHeight: 0,
+                    flexShrink: 0,
+                  }}
+                  dangerouslySetInnerHTML={{ __html: networkInfo.qrSvg }}
+                />
+              )}
+              <div style={{ flex: 1, minWidth: 230, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                <p style={{ margin: 0, fontSize: '0.9rem', color: '#e2e8f0', lineHeight: 1.45 }}>
+                  Conecta los dos móviles al <strong>mismo Wi-Fi</strong> que este portátil y escanea el código QR (o abre el enlace en el navegador del móvil):
+                </p>
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                  <code style={{ padding: '6px 10px', borderRadius: 8, background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(212,175,55,0.35)', color: '#fde68a', fontSize: '0.9rem' }}>
+                    {networkInfo?.buzzerUrl || 'http://localhost:3000/pulsador'}
+                  </code>
+                  {networkInfo && (
+                    <button
+                      type="button"
+                      className="btn btn-slate"
+                      style={{ padding: '6px 10px', fontSize: '0.8rem' }}
+                      onClick={() => {
+                        navigator.clipboard?.writeText(networkInfo.buzzerUrl).catch(() => {});
+                        setCopiedBuzzerUrl(true);
+                        window.setTimeout(() => setCopiedBuzzerUrl(false), 1800);
+                      }}
+                    >
+                      {copiedBuzzerUrl ? '✓ Copiado' : 'Copiar enlace'}
+                    </button>
+                  )}
+                </div>
+                <p style={{ margin: 0, fontSize: '0.8rem', color: '#9cb0a8' }}>
+                  Si Windows pide permiso de Firewall al iniciar el servidor, marca <strong>Redes privadas</strong> y pulsa <strong>Permitir acceso</strong>.
+                </p>
               </div>
             </div>
           )}
@@ -1720,6 +1808,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
                       <span style={{ fontWeight: 700, color: '#fde68a' }}>
                         {state.trivial.lastMessage || state.trivial.stage}
                       </span>
+                      {state.trivial.buzzResults && state.trivial.buzzResults.length > 0 && (
+                        <span className="tabular-nums" style={{ fontSize: '0.82rem', color: '#9cb0a8' }}>
+                          ({state.trivial.buzzResults
+                            .map((r, i) =>
+                              `${i + 1}º ${r.teamName} ${(r.reactionMs / 1000).toFixed(2)}s${!r.isWinner && r.deltaMs > 0 ? ` +${(r.deltaMs / 1000).toFixed(2)}s` : ''}`
+                            )
+                            .join(' · ')})
+                        </span>
+                      )}
                     </div>
 
                     {/* Unobtrusive corner timer */}

@@ -64,6 +64,7 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
   const [prevAudioTestTick, setPrevAudioTestTick] = useState<number>(state.audioTestTick || 0);
   const [scorePopups, setScorePopups] = useState<{ id: number; teamId: string; delta: number }[]>([]);
   const prevScoresRef = useRef<Record<string, number>>({});
+  const prevBuzzTickRef = useRef<number>(state.trivial.buzzTick || 0);
 
   const confettiPieces = useMemo(
     () =>
@@ -109,6 +110,14 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
   useEffect(() => {
     soundEngine.setMuted(false);
   }, []);
+
+  useEffect(() => {
+    const tick = state.trivial.buzzTick || 0;
+    if (tick > prevBuzzTickRef.current) {
+      soundEngine.playBuzzer();
+    }
+    prevBuzzTickRef.current = tick;
+  }, [state.trivial.buzzTick]);
 
   // Floating score delta popups when team scores change
   useEffect(() => {
@@ -833,6 +842,30 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
                   <CircularClock remaining={t.timerRemaining} total={t.timerTotal} />
                 )}
               </div>
+
+              {/* Reaction Time Comparison Bar (Mobile Buzzers) */}
+              {t.buzzResults && t.buzzResults.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+                  {t.buzzResults.map((r, idx) => (
+                    <div
+                      key={r.teamId}
+                      className="tabular-nums"
+                      style={{
+                        padding: '5px 12px',
+                        borderRadius: 999,
+                        fontSize: '0.88rem',
+                        fontWeight: r.isWinner ? 800 : 600,
+                        background: r.isWinner ? 'rgba(212, 175, 55, 0.2)' : 'rgba(255, 255, 255, 0.05)',
+                        border: `1px solid ${r.isWinner ? '#ecd06f' : 'rgba(255, 255, 255, 0.16)'}`,
+                        color: r.isWinner ? '#fde68a' : '#cbd5e1',
+                      }}
+                    >
+                      {idx + 1}º {r.teamName} · {(r.reactionMs / 1000).toFixed(2)} s
+                      {!r.isWinner && r.deltaMs > 0 ? ` (+${(r.deltaMs / 1000).toFixed(2)} s)` : ''}
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {/* Question Text + Optional Image */}
               {(() => {

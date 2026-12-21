@@ -2,8 +2,10 @@ import express from 'express';
 import multer from 'multer';
 import XLSX from 'xlsx';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import QRCode from 'qrcode';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(__dirname, 'data');
@@ -66,6 +68,8 @@ function createInitialGameState() {
       timerUpdatedAt: Date.now(),
       lastPointsDelta: null,
       lastMessage: null,
+      buzzResults: [],
+      buzzTick: 0,
     },
     pasapalabra: {
       stage: 'cover',
@@ -106,6 +110,43 @@ if (fs.existsSync(stateFilePath)) {
   }
 }
 const sseClients = new Set();
+let buzzerOpenedAt = null;
+let firstBuzzAt = null;
+
+function getLocalLanIp() {
+  const nets = os.networkInterfaces();
+  const candidates = [];
+  for (const [name, addrs] of Object.entries(nets)) {
+    if (!addrs) continue;
+    for (const addr of addrs) {
+      if (addr.family !== 'IPv4' || addr.internal) continue;
+      if (addr.address.startsWith('169.254.')) continue;
+      const lower = name.toLowerCase();
+      const isVirtual =
+        lower.includes('vethernet') ||
+        lower.includes('wsl') ||
+        lower.includes('hyper-v') ||
+        lower.includes('virtual') ||
+        lower.includes('vmware') ||
+        lower.includes('vbox') ||
+        lower.includes('docker') ||
+        lower.includes('tailscale') ||
+        lower.includes('zerotier');
+      const isWifiOrEth =
+        lower.includes('wi-fi') ||
+        lower.includes('wifi') ||
+        lower.includes('wlan') ||
+        lower.includes('ethernet');
+      let score = 10;
+      if (isVirtual) score -= 20;
+      if (isWifiOrEth) score += 10;
+      if (addr.address.startsWith('192.168.')) score += 5;
+      candidates.push({ address: addr.address, score });
+    }
+  }
+  candidates.sort((a, b) => b.score - a.score);
+  return candidates[0]?.address || 'localhost';
+}
 
 function parseWorkbook(wb) {
   const trivialSheet = wb.Sheets['Trivial'];
@@ -276,10 +317,111 @@ app.post('/api/state', (req, res) => {
   if (!req.body || typeof req.body !== 'object') {
     return res.status(400).json({ error: 'Invalid game state payload' });
   }
+  const prevTrivial = gameState.trivial || {};
+  const nextTrivial = req.body.trivial || {};
+  const enteringOpen =
+    nextTrivial.stage === 'buzzer_open' &&
+    (prevTrivial.stage !== 'buzzer_open' ||
+      prevTrivial.activeQuestion?.id !== nextTrivial.activeQuestion?.id);
+  if (enteringOpen) {
+    buzzerOpenedAt = Date.now();
+    firstBuzzAt = null;
+    nextTrivial.buzzResults = [];
+  } else if (nextTrivial.stage === 'idle' || nextTrivial.stage === 'revealed') {
+    firstBuzzAt = null;
+  }
+
   gameState = req.body;
   fs.promises.writeFile(stateFilePath, JSON.stringify(gameState, null, 2)).catch(() => {});
   broadcast({ type: 'state', state: gameState });
   res.json({ ok: true, state: gameState });
+});
+
+app.get('/api/network-info', async (_req, res) => {
+  const ip = getLocalLanIp();
+  const buzzerUrl = `http://${ip}:${PORT}/pulsador`;
+  try {
+    const qrSvg = await QRCode.toString(buzzerUrl, { type: 'svg', margin: 1, width: 220 });
+    res.json({ ip, port: PORT, buzzerUrl, qrSvg });
+  } catch {
+    res.json({ ip, port: PORT, buzzerUrl, qrSvg: '' });
+  }
+});
+
+app.post('/api/buzz', (req, res) => {
+  const teamId = String(req.body?.teamId || '').trim();
+  if (!teamId) {
+    return res.status(400).json({ ok: false, error: 'Missing teamId' });
+  }
+  if (gameState.phase !== 'trivial') {
+    return res.json({ ok: false, reason: 'not_trivial' });
+  }
+  const team = (gameState.teams || []).find((t) => t.id === teamId);
+  if (!team) {
+    return res.status(404).json({ ok: false, error: 'Team not found' });
+  }
+
+  const now = Date.now();
+  const t = gameState.trivial || {};
+  const openedAt = buzzerOpenedAt || t.timerUpdatedAt || now;
+  const reactionMs = Math.max(0, now - openedAt);
+
+  if (t.stage === 'buzzer_open' && !t.activeTeamId) {
+    firstBuzzAt = now;
+    const result = {
+      teamId: team.id,
+      teamName: team.name,
+      reactionMs,
+      deltaMs: 0,
+      isWinner: true,
+    };
+    gameState = {
+      ...gameState,
+      trivial: {
+        ...t,
+        stage: 'team_answering',
+        activeTeamId: team.id,
+        selectedOption: null,
+        timerTotal: 30,
+        timerRemaining: 30,
+        timerRunning: true,
+        timerUpdatedAt: now,
+        buzzTick: (t.buzzTick || 0) + 1,
+        buzzResults: [result],
+        lastMessage: `🔔 ${team.name} pulsó en ${(reactionMs / 1000).toFixed(2)}s — Responde (30s)`,
+      },
+    };
+    fs.promises.writeFile(stateFilePath, JSON.stringify(gameState, null, 2)).catch(() => {});
+    broadcast({ type: 'state', state: gameState });
+    return res.json({ ok: true, isWinner: true, reactionMs, deltaMs: 0 });
+  }
+
+  if (t.stage === 'team_answering' && firstBuzzAt && now - firstBuzzAt <= 3000) {
+    const existing = Array.isArray(t.buzzResults) ? t.buzzResults : [];
+    if (!existing.some((r) => r.teamId === team.id)) {
+      const deltaMs = Math.max(1, now - firstBuzzAt);
+      const result = {
+        teamId: team.id,
+        teamName: team.name,
+        reactionMs,
+        deltaMs,
+        isWinner: false,
+      };
+      gameState = {
+        ...gameState,
+        trivial: {
+          ...t,
+          buzzResults: [...existing, result],
+        },
+      };
+      fs.promises.writeFile(stateFilePath, JSON.stringify(gameState, null, 2)).catch(() => {});
+      broadcast({ type: 'state', state: gameState });
+      return res.json({ ok: true, isWinner: false, reactionMs, deltaMs });
+    }
+    return res.json({ ok: true, isWinner: false, alreadyRecorded: true });
+  }
+
+  return res.json({ ok: false, reason: 'closed' });
 });
 
 app.get('/api/questions', (_req, res) => {
@@ -323,16 +465,18 @@ app.get('/api/template', (_req, res) => {
 
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));
-  app.get(['/', '/admin', '/tv', '*'], (req, res, next) => {
+  app.get(['/', '/admin', '/tv', '/pulsador', '*'], (req, res, next) => {
     if (req.path.startsWith('/api')) return next();
     res.sendFile(path.join(distDir, 'index.html'));
   });
 }
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
+  const lanIp = getLocalLanIp();
   console.log(`\n🎄 La Navidad de la familia Blanco — Servidor activo`);
-  console.log(`   Inicio:    http://localhost:${PORT}`);
-  console.log(`   Moderador: http://localhost:${PORT}/admin`);
-  console.log(`   TV HDMI:   http://localhost:${PORT}/tv\n`);
+  console.log(`   Inicio:           http://localhost:${PORT}`);
+  console.log(`   Moderador:        http://localhost:${PORT}/admin`);
+  console.log(`   TV HDMI:          http://localhost:${PORT}/tv`);
+  console.log(`   Pulsador Móvil:   http://${lanIp}:${PORT}/pulsador\n`);
 });

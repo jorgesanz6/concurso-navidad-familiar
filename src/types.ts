@@ -64,6 +64,14 @@ export type QuestionStage =
   | 'rebound_answering'
   | 'revealed';
 
+export interface BuzzResult {
+  teamId: string;
+  teamName: string;
+  reactionMs: number;
+  deltaMs: number;
+  isWinner: boolean;
+}
+
 export interface TrivialState {
   activeQuestion: TrivialQuestion | null;
   stage: QuestionStage;
@@ -77,6 +85,8 @@ export interface TrivialState {
   timerUpdatedAt: number;
   lastPointsDelta: number | null;
   lastMessage: string | null;
+  buzzResults?: BuzzResult[];
+  buzzTick?: number;
 }
 
 export type VowelStatus = 'pending' | 'correct' | 'wrong' | 'passed';

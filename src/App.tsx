@@ -5,6 +5,7 @@ import { Snowfall } from './components/Snowfall';
 import { HomeLanding } from './components/HomeLanding';
 import { AdminPanel } from './components/AdminPanel';
 import { TvDisplay } from './components/TvDisplay';
+import { MobileBuzzer } from './components/MobileBuzzer';
 
 const INITIAL_SUMMARY: BankSummary = {
   totalTrivial: 0,
@@ -61,6 +62,14 @@ export function App() {
         ) : (
           <div style={{ padding: 40, textAlign: 'center', position: 'relative', zIndex: 10 }}>
             Conectando con el concurso...
+          </div>
+        )
+      ) : route === '/pulsador' ? (
+        gameState ? (
+          <MobileBuzzer state={gameState} />
+        ) : (
+          <div style={{ padding: 40, textAlign: 'center', position: 'relative', zIndex: 10 }}>
+            Conectando pulsador...
           </div>
         )
       ) : (
