@@ -1,47 +1,52 @@
 # 🎄 Guía de Normas y Dinámica del Concurso
 
 ¡Bienvenidos al **Gran Concurso Familiar de Navidad**!  
-El juego consta de **dos grandes fases**: primero competiremos por equipos en el **Trivial con Ruleta** hasta alcanzar los **100 puntos**, y los campeones disputarán entre sí **El Pasapalabra Final** para coronar al ganador individual de la noche.
+El juego consta de **dos grandes fases**: primero competiremos por equipos en el **Trivial con Ruleta** hasta llegar a **100 puntos**, y los campeones disputarán entre sí **El Pasapalabra Final** para coronar al ganador individual de la noche.
 
 ---
 
-## Fase 1: El Trivial con Ruleta (por equipos)
+## 1. Sistema de Puntos (Fase 1 · Trivial)
 
-### 1. Moneda de sorteo y Asignación de turno
-- Antes de empezar la primera pregunta se lanza una **moneda de dos caras** en la pantalla de la TV para decidir qué equipo tiene la primera **Asignación**.
-- La **Asignación** va rotando automáticamente en cada pregunta (`Equipo A → Equipo B → Equipo A...`).
-- En la TV verás una **línea dorada luminosa** debajo del marcador del equipo que tiene la asignación en ese turno.
-- **¿Para qué sirve?** Si en los 30 segundos iniciales **ningún equipo pulsa el pulsador**, la pregunta se asigna obligatoriamente al equipo que tenga esa línea dorada, evitando estrategias de dejar pasar el tiempo sin responder.
+- **Acierto directo**: **+10 puntos**
+- **Fallo o tiempo agotado (30 s)**: **-5 puntos** (y pasa a rebote)
+- **Rebote automático (10 s)**:
+  - Si el equipo del rebote acierta: **+5 puntos**
+  - Si falla o se queda sin tiempo en el rebote: **0 puntos** (no resta)
+- **Descanso a mitad de partida**: al alcanzar **50 puntos** por primera vez (pausa de 5 minutos)
+- **Meta para ganar el Trivial**: **100 puntos**
 
-### 2. Ruleta, categorías e idiomas
+---
+
+## 2. Fase 1: El Trivial con Ruleta (por equipos)
+
+### Ruleta, categorías e idiomas
 - En cada turno gira la **Ruleta** con **5 categorías**: **Cultura**, **Deportes**, **Geografía**, **Historia** y **Ciencias**.
 - Todas las preguntas y opciones aparecen en la TV simultáneamente en **3 idiomas** (🇧🇷 Português, 🇪🇸 Castellano y 🇬🇧 English) con el mismo tamaño.
 - De media, **1 de cada 4 preguntas incluye una imagen** en pantalla (cuadros, banderas, estadios, lugares estilo *GeoGuessr*, monumentos, ciencia, etc.).
 
-### 3. Pulsador, tiempos y tensión
+### Pulsador, tiempos y tensión
 1. **Pulsador abierto (30 segundos)**:
    - El primer equipo en apretar su pulsador físico se lleva el turno para responder.
-   - Si nadie pulsa en 30 segundos, el turno pasa automáticamente al equipo con **Asignación**.
 2. **Turno de respuesta (30 segundos)**:
    - El equipo dispone de **30 segundos** para debatir y decir en voz alta una opción (**A, B, C o D**).
 3. **Momento de tensión (5 segundos)**:
    - Una vez confirmada la opción, la respuesta elegida se ilumina en **naranja durante 5 segundos** con música de tensión antes de revelar si es correcta o incorrecta.
 
-### 4. Puntuación y Rebote automático
-- **Acierto directo**: **+10 puntos**.
-- **Fallo o se agota el tiempo**: **-5 puntos** y suena el *buzzer*.
-- **Rebote automático (10 segundos)**:
-  - Si el equipo que respondió falla o se queda sin tiempo, el turno pasa **automáticamente** al equipo rival durante **10 segundos**.
-  - Si el equipo del rebote acierta: **+5 puntos**.
-  - Si falla o no responde a tiempo en el rebote: **0 puntos** (no resta en el rebote) y se revela la respuesta correcta.
+### 🪙 La Moneda (solo cuando nadie contesta)
+- **¿Cuándo sale la moneda?** Únicamente cuando **ninguno de los equipos va a contestar la pregunta** (al agotarse los 30 s con el pulsador abierto sin que nadie pulse, o si nadie quiere responder).
+- En ese momento se lanza una **moneda de dos caras en la TV** con los nombres de los dos equipos.
+- El equipo que salga en la moneda queda marcado con la **línea dorada** y debe **responder obligatoriamente** en **30 segundos** (aplicándose las reglas normales de acierto `+10`, fallo `-5` y rebote de `10 s`).
 
-### 5. Descanso y Victoria del Trivial
-- **Descanso a los 50 puntos**: en cuanto uno de los equipos alcance o supere por primera vez los **50 puntos**, habrá una **pausa automática de 5 minutos** con música navideña para descansar, picar algo y comentar la partida.
+### Rebote automático (10 segundos)
+- Si el equipo que respondió falla o se queda sin tiempo, el turno pasa **automáticamente** al equipo rival durante **10 segundos** para intentar llevarse **+5 puntos** (sin riesgo de restar si falla).
+
+### Descanso y Victoria del Trivial
+- **Descanso a los 50 puntos**: cuando uno de los equipos alcance o supere por primera vez los **50 puntos**, habrá una **pausa automática de 5 minutos** con música navideña para descansar y comentar la partida.
 - **Victoria a los 100 puntos**: el primer equipo que alcance o supere los **100 puntos** gana el Trivial y pasa a **El Pasapalabra Final**.
 
 ---
 
-## Fase 2: El Pasapalabra Final (individual entre los ganadores)
+## 3. Fase 2: El Pasapalabra Final (individual entre los ganadores)
 
 Los integrantes del equipo campeón compiten ahora **de forma individual** en un Rosco especial de **5 vocales** (`A, E, I, O, U`), una por cada categoría del concurso.
 
@@ -68,10 +73,10 @@ Al terminar todos los jugadores del equipo ganador, la TV muestra el **Podio Fin
 
 | Momento | Tiempo | Puntos |
 | :--- | :---: | :---: |
-| Ventana de pulsador abierto | **30 s** | — |
-| Responder (equipo o asignación) | **30 s** | Acierto **+10** · Fallo/Tiempo **-5** |
+| Ventana de pulsador abierto | **30 s** | Si nadie pulsa → **Moneda** |
+| Responder (pulsador o moneda) | **30 s** | Acierto **+10** · Fallo/Tiempo **-5** |
 | Tensión antes de revelar | **5 s** | — |
 | Rebote automático | **10 s** | Acierto **+5** · Fallo **0** |
 | Descanso mitad de partida | **5 min** | Al llegar a **50 pts** |
 | Meta del Trivial | — | **100 pts** |
-| Pasapalabra Final (5 vocales) | **60 s** | Gana más aciertos (desempate: menos segundos) |
+| Pasapalabra Final (5 vocales) | **60 s** | Más aciertos (desempate: menos segundos) |

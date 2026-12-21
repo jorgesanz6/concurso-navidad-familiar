@@ -616,11 +616,11 @@ export const TvDisplay: React.FC<TvDisplayProps> = ({ state }) => {
                 <div>
                   <h2 className="font-festive gold-title" style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)', margin: '0 0 8px' }}>
                     {state.coinFlipFlipping
-                      ? 'Lanzando moneda de asignación...'
-                      : `Primera asignación: ${winnerTeam?.name || ''}`}
+                      ? 'Nadie pulsó · Lanzando moneda...'
+                      : `Responde por moneda: ${winnerTeam?.name || ''}`}
                   </h2>
                   <p style={{ margin: 0, color: '#9cb0a8', fontSize: '1.08rem' }}>
-                    Si ningún equipo pulsa en 30s, responde el equipo que tiene la asignación en ese turno.
+                    La moneda decide qué equipo debe responder esta pregunta (30s).
                   </p>
                 </div>
               </div>

@@ -18,9 +18,9 @@ Aplicación web local (**localhost**) pensada para jugar en familia conectando e
   - **5 categorías**: Cultura, Deportes, Geografía, Historia y Ciencias (50 preguntas de texto + 15 preguntas con imagen local por categoría = 75 preguntas con foto).
   - **Ruleta equilibrada**: selección aleatoria por categoría con garantía anti-sequía (~1 de cada 4 preguntas con foto de media y máximo 4 preguntas de texto seguidas).
   - **Banderas reales (Brasil, España, Reino Unido)** con los 3 idiomas en igualdad de tamaño y fuente.
-  - **Moneda de sorteo 3D y Asignación alterna de turno**: al inicio del Trivial se lanza una moneda de dos caras en la TV para decidir qué equipo tiene la primera asignación. El turno asignado alterna en cada nueva pregunta y se destaca en la TV con una **línea dorada luminosa** bajo el marcador del equipo y la etiqueta `ASIGNACIÓN`.
+  - **Moneda de desempate 3D (cuando nadie contesta)**: si ningún equipo pulsa en los 30s iniciales (o nadie va a responder), se lanza automáticamente una moneda de dos caras en la TV para decidir qué equipo debe contestar la pregunta.
   - **Dinámica y tiempos**:
-    - **30s** de pulsador abierto (si nadie pulsa, la pregunta pasa automáticamente al equipo con asignación durante **30s**).
+    - **30s** de pulsador abierto (si nadie pulsa, la moneda asigna el turno durante **30s**).
     - **30s** para responder tras pulsar → **5s de tensión naranja** → Acierto **+10 pts** / Fallo o tiempo agotado **-5 pts**.
     - **Rebote automático de 10s** para el otro equipo (**+5 pts** si acierta).
   - **Descanso automático a los 50 puntos**: pausa de 5 minutos con sonido de inicio/fin y música navideña de fondo configurable.

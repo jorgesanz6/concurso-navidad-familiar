@@ -110,6 +110,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
     const interval = window.setInterval(() => {
       let playTimeout = false;
       let scheduleRebound = false;
+      let triggerCoinAssign = false;
       updateState((prev) => {
         const t = prev.trivial;
         if (prev.phase !== 'trivial' || !t.timerRunning) return prev;
@@ -173,22 +174,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
             };
           }
 
-          // If nobody buzzed during the 30s open window, force-assign to the turn's assigned team
+          // If nobody buzzed during the 30s open window, stop timer and launch the coin flip
           if (t.stage === 'buzzer_open' && prev.teams.length > 0) {
-            const assignedTeam = prev.teams.find((tm) => tm.id === prev.assignedTeamId) || prev.teams[0];
+            triggerCoinAssign = true;
             return {
               ...prev,
               timeUpTick: nextTimeUpTick,
               trivial: {
                 ...t,
-                stage: 'team_answering',
-                activeTeamId: assignedTeam.id,
-                selectedOption: null,
-                timerTotal: 30,
-                timerRemaining: 30,
-                timerRunning: true,
+                timerRemaining: 0,
+                timerRunning: false,
                 timerUpdatedAt: Date.now(),
-                lastMessage: `⏱ ¡Nadie pulsó! Responde por asignación: ${assignedTeam.name} (30s)`,
+                lastMessage: '⏱ ¡Nadie pulsó! Lanzando moneda...',
               },
             };
           }
@@ -223,6 +220,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
         soundEngine.playTimeUpBuzzer();
         if (scheduleRebound) {
           window.setTimeout(() => soundEngine.playRebound(), 850);
+        }
+        if (triggerCoinAssign) {
+          window.setTimeout(() => flipCoinForAssignment(true), 650);
         }
       }
     }, 1000);
@@ -454,44 +454,31 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
       clearTimeout(coinFlipCloseRef.current);
       coinFlipCloseRef.current = null;
     }
-    updateState((prev) => {
-      let nextAssignedTeamId: string | null = null;
-      if (prev.teams.length > 0) {
-        if (!prev.assignedTeamId) {
-          nextAssignedTeamId = prev.teams[0].id;
-        } else if (prev.trivial.activeQuestion === null) {
-          nextAssignedTeamId = prev.assignedTeamId;
-        } else {
-          const curIdx = prev.teams.findIndex((tm) => tm.id === prev.assignedTeamId);
-          nextAssignedTeamId = prev.teams[(curIdx + 1) % prev.teams.length].id;
-        }
-      }
-      return {
-        ...prev,
-        phase: 'trivial',
-        wheelSpinning: false,
-        coinFlipActive: false,
-        coinFlipFlipping: false,
-        assignedTeamId: nextAssignedTeamId,
-        usedQuestionIds: prev.usedQuestionIds.includes(q.id)
-          ? prev.usedQuestionIds
-          : [...prev.usedQuestionIds, q.id],
-        trivial: {
-          activeQuestion: q,
-          stage: autoOpenBuzzer ? 'buzzer_open' : 'idle',
-          activeTeamId: null,
-          attemptedTeamIds: [],
-          selectedOption: null,
-          tensionUntil: null,
-          timerTotal: 30,
-          timerRemaining: 30,
-          timerRunning: autoOpenBuzzer,
-          timerUpdatedAt: Date.now(),
-          lastPointsDelta: null,
-          lastMessage: autoOpenBuzzer ? '¡Pulsador abierto! (30s)' : 'Pregunta cargada',
-        },
-      };
-    });
+    updateState((prev) => ({
+      ...prev,
+      phase: 'trivial',
+      wheelSpinning: false,
+      coinFlipActive: false,
+      coinFlipFlipping: false,
+      assignedTeamId: null,
+      usedQuestionIds: prev.usedQuestionIds.includes(q.id)
+        ? prev.usedQuestionIds
+        : [...prev.usedQuestionIds, q.id],
+      trivial: {
+        activeQuestion: q,
+        stage: autoOpenBuzzer ? 'buzzer_open' : 'idle',
+        activeTeamId: null,
+        attemptedTeamIds: [],
+        selectedOption: null,
+        tensionUntil: null,
+        timerTotal: 30,
+        timerRemaining: 30,
+        timerRunning: autoOpenBuzzer,
+        timerUpdatedAt: Date.now(),
+        lastPointsDelta: null,
+        lastMessage: autoOpenBuzzer ? '¡Pulsador abierto! (30s)' : 'Pregunta cargada',
+      },
+    }));
   };
 
   const pickAndLaunchForCategory = (chosenCat: string) => {
@@ -543,7 +530,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
     }, 4600);
   }, [state.wheelSpinning, state.wheelTargetCategory, bank.trivial.length]);
 
-  const flipCoinForAssignment = () => {
+  const flipCoinForAssignment = (autoAssignAnswer = false) => {
     const curr = stateRef.current;
     if (curr.teams.length === 0) return;
     if (coinFlipTimerRef.current !== null) clearTimeout(coinFlipTimerRef.current);
@@ -559,6 +546,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
       coinFlipWinnerTeamId: winner.id,
       coinFlipTick: (prev.coinFlipTick || 0) + 1,
       assignedTeamId: winner.id,
+      trivial: {
+        ...prev.trivial,
+        timerRunning: false,
+      },
     }));
     coinFlipTimerRef.current = window.setTimeout(() => {
       coinFlipTimerRef.current = null;
@@ -572,8 +563,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
         updateState((prev) => ({
           ...prev,
           coinFlipActive: false,
+          trivial: autoAssignAnswer
+            ? {
+                ...prev.trivial,
+                stage: 'team_answering',
+                activeTeamId: winner.id,
+                selectedOption: null,
+                timerTotal: 30,
+                timerRemaining: 30,
+                timerRunning: true,
+                timerUpdatedAt: Date.now(),
+                lastMessage: `🪙 ¡Nadie pulsó! La moneda asigna a ${winner.name} (30s)`,
+              }
+            : prev.trivial,
         }));
-      }, 2600);
+      }, 1800);
     }, 2400);
   };
 
@@ -1621,36 +1625,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
 
             <section className="festive-card" style={{ padding: 20 }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                  <h2 style={{ margin: 0, color: '#ecd06f', fontSize: '1.15rem' }}>Pregunta en Vivo</h2>
-                  {state.teams.length > 0 && (() => {
-                    const assigned = state.teams.find((tm) => tm.id === state.assignedTeamId) || state.teams[0];
-                    return (
-                      <button
-                        type="button"
-                        className="btn btn-slate"
-                        style={{ padding: '4px 10px', fontSize: '0.78rem', borderColor: 'rgba(212, 175, 55, 0.45)', color: '#fde68a' }}
-                        title="Pulsa para cambiar manualmente el equipo con asignación"
-                        onClick={() =>
-                          updateState((p) => {
-                            if (p.teams.length === 0) return p;
-                            const curIdx = p.teams.findIndex((tm) => tm.id === p.assignedTeamId);
-                            const nextTeam = p.teams[(curIdx + 1) % p.teams.length];
-                            return { ...p, assignedTeamId: nextTeam.id };
-                          })
-                        }
-                      >
-                        Asignación: {assigned.name} ↻
-                      </button>
-                    );
-                  })()}
-                </div>
+                <h2 style={{ margin: 0, color: '#ecd06f', fontSize: '1.15rem' }}>Pregunta en Vivo</h2>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                   <button
-                    className={`btn ${!state.assignedTeamId ? 'btn-gold' : 'btn-slate'}`}
-                    onClick={flipCoinForAssignment}
+                    className="btn btn-slate"
+                    onClick={() =>
+                      flipCoinForAssignment(
+                        state.trivial.stage === 'buzzer_open' || state.trivial.stage === 'idle'
+                      )
+                    }
                     disabled={state.wheelSpinning || state.coinFlipFlipping}
-                    title="Lanza una moneda para decidir qué equipo empieza con la asignación"
+                    title="Lanza la moneda cuando ningún equipo quiera responder"
                   >
                     🪙 {state.coinFlipFlipping ? 'Lanzando...' : 'Lanzar Moneda'}
                   </button>
