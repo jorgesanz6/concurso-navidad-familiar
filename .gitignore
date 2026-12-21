@@ -1,0 +1,7 @@
+node_modules/
+dist/
+data/game-state.json
+data/game-state-demo.json
+.DS_Store
+Thumbs.db
+*.log
