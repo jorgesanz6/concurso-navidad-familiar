@@ -961,10 +961,27 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
         ? chosenTeam.participants
         : ['Jugador 1', 'Jugador 2', 'Jugador 3'];
 
+    const allSets = Array.from(
+      new Set(bankRef.current.pasapalabra.map((q) => q.ronda_jugador))
+    );
+    const availableSets = allSets.length > 0 ? allSets : [1, 2, 3];
+    const prevUsedSets = new Set(stateRef.current.pasapalabra.players.map((p) => p.setNumber));
+    const shuffle = (arr: number[]) => {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+    const freshSets = shuffle(availableSets.filter((s) => !prevUsedSets.has(s)));
+    const fallbackSets = shuffle(availableSets.filter((s) => prevUsedSets.has(s)));
+    const orderedSets = [...freshSets, ...fallbackSets];
+
     const players: PasapalabraPlayerState[] = names.map((name, idx) => ({
       name,
       lang: 'ES',
-      setNumber: (idx % 3) + 1,
+      setNumber: orderedSets[idx % orderedSets.length],
       statuses: Object.fromEntries(VOWELS.map((v) => [v, 'pending' as VowelStatus])),
       score: 0,
       timeUsed: 0,
@@ -2115,7 +2132,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ state, bankSummary, onLo
           <section className="festive-card" style={{ padding: 20 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
               <h2 style={{ margin: 0, color: '#fbbf24' }}>⭕ Pasapalabra Final</h2>
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                <button
+                  className="btn btn-slate"
+                  style={{ padding: '7px 12px', fontSize: '0.85rem' }}
+                  onClick={() => initPasapalabra(state.pasapalabra.winningTeamId || undefined)}
+                  title="Sortea un nuevo lote aleatorio de palabras para cada jugador"
+                >
+                  🎲 Nuevas palabras
+                </button>
                 <select
                   className="input-dark"
                   value={state.pasapalabra.winningTeamId || ''}

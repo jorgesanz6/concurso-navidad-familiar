@@ -26,7 +26,7 @@ Aplicación web local (**localhost**) pensada para jugar en familia conectando e
     - **Rebote automático de 10s** para el otro equipo (**+5 pts** si acierta).
   - **Descanso automático a los 50 puntos**: pausa de 5 minutos con sonido de inicio/fin y música navideña de fondo configurable.
   - **Meta de 100 puntos**: pantalla de Equipo Ganador del Trivial con confeti.
-- **Fase 2 — El Pasapalabra Final (15 preguntas · 5 vocales)**:
+- **Fase 2 — El Pasapalabra Final (65 preguntas · 13 por vocal)**:
   - Portada previa sin spoilers, cuenta atrás **3, 2, 1** y reloj independiente de **60 segundos**.
   - Cada integrante del equipo ganador elige su idioma (**PT / ES / EN**) para su rosco de 5 vocales (`A, E, I, O, U`), contabilizando tanto aciertos como **tiempo empleado (`s`)**.
 - **Podio Final**:

@@ -116,11 +116,15 @@ for (const cat of CATEGORIES) {
   }
 }
 
-if (pasapalabraQuestions.length !== 15) {
-  errors.push(`Pasapalabra has ${pasapalabraQuestions.length} questions, expected 15`);
+if (pasapalabraQuestions.length !== 65) {
+  errors.push(`Pasapalabra has ${pasapalabraQuestions.length} questions, expected 65`);
 }
 
-const roundStats = { 1: { vowels: new Set(), cats: new Set() }, 2: { vowels: new Set(), cats: new Set() }, 3: { vowels: new Set(), cats: new Set() } };
+const TOTAL_PASA_ROUNDS = 13;
+const roundStats = Object.fromEntries(
+  Array.from({ length: TOTAL_PASA_ROUNDS }, (_, i) => [i + 1, { vowels: new Set(), cats: new Set() }])
+);
+const seenPasaAnswers = new Set();
 
 pasapalabraQuestions.forEach((p, idx) => {
   for (const field of REQUIRED_PASAPALABRA_FIELDS) {
@@ -141,6 +145,12 @@ pasapalabraQuestions.forEach((p, idx) => {
       errors.push(`Pasapalabra row ${idx + 1} (${lang}): answer does not start with ${letter}`);
     }
   }
+  const ansKey = stripAccentsUpper(p.respuesta_es);
+  if (seenPasaAnswers.has(ansKey)) {
+    errors.push(`Pasapalabra row ${idx + 1}: duplicate answer detected`);
+  }
+  seenPasaAnswers.add(ansKey);
+
   if (roundStats[p.ronda_jugador]) {
     roundStats[p.ronda_jugador].vowels.add(letter);
     roundStats[p.ronda_jugador].cats.add(p.categoria);
@@ -149,12 +159,12 @@ pasapalabraQuestions.forEach((p, idx) => {
   }
 });
 
-for (const r of [1, 2, 3]) {
+for (let r = 1; r <= TOTAL_PASA_ROUNDS; r++) {
   if (roundStats[r].vowels.size !== 5) {
-    errors.push(`Pasapalabra player ${r} has ${roundStats[r].vowels.size} vowels, expected 5`);
+    errors.push(`Pasapalabra round ${r} has ${roundStats[r].vowels.size} vowels, expected 5`);
   }
   if (roundStats[r].cats.size !== 5) {
-    errors.push(`Pasapalabra player ${r} has ${roundStats[r].cats.size} categories, expected 5`);
+    errors.push(`Pasapalabra round ${r} has ${roundStats[r].cats.size} categories, expected 5`);
   }
 }
 
